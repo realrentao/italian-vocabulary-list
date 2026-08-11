@@ -1402,24 +1402,11 @@ window.VOCAB = {
     },
     {
      "rank": 86,
-     "word": "più",
-     "pos": "avv.",
-     "meaning": "更；更多",
-     "notes": "più grande 更大；non…più 不再；il più 最……",
-     "examples": [
-      {
-       "it": "più grande",
-       "zh": "更大"
-      },
-      {
-       "it": "più",
-       "zh": "不再"
-      },
-      {
-       "it": "il più",
-       "zh": "最……"
-      }
-     ],
+     "word": "pero",
+     "pos": "s.m.",
+     "meaning": "梨树",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A1/0086.mp3"
     },
     {
@@ -1551,16 +1538,11 @@ window.VOCAB = {
     },
     {
      "rank": 95,
-     "word": "perché",
-     "pos": "cong.",
-     "meaning": "因为；为什么",
-     "notes": "perché? 为什么？；perché sono stanco 因为我累了",
-     "examples": [
-      {
-       "it": "perché sono stanco",
-       "zh": "因为我累了"
-      }
-     ],
+     "word": "metrò",
+     "pos": "s.m.",
+     "meaning": "地铁",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A1/0095.mp3"
     },
     {
@@ -1804,20 +1786,11 @@ window.VOCAB = {
     },
     {
      "rank": 110,
-     "word": "così",
-     "pos": "avv.",
-     "meaning": "这样；如此",
-     "notes": "così così 马马虎虎；non è così 不是这样的",
-     "examples": [
-      {
-       "it": "così così",
-       "zh": "马马虎虎"
-      },
-      {
-       "it": "non è così",
-       "zh": "不是这样的"
-      }
-     ],
+     "word": "dicembre",
+     "pos": "s.",
+     "meaning": "十二月",
+     "notes": "高频补充词（替换重复项 “così”）",
+     "examples": [],
      "audio": "audio/A1/0110.mp3"
     },
     {
@@ -3522,20 +3495,11 @@ window.VOCAB = {
     },
     {
      "rank": 213,
-     "word": "già",
-     "pos": "avv.",
-     "meaning": "已经",
-     "notes": "l'ho già fatto 我已经做了；già che ci sei 既然你在这",
-     "examples": [
-      {
-       "it": "l'ho già fatto",
-       "zh": "我已经做了"
-      },
-      {
-       "it": "già che ci sei",
-       "zh": "既然你在这"
-      }
-     ],
+     "word": "freccia",
+     "pos": "s.",
+     "meaning": "箭",
+     "notes": "高频补充词（替换重复项 “già”）",
+     "examples": [],
      "audio": "audio/A1/0213.mp3"
     },
     {
@@ -3985,16 +3949,11 @@ window.VOCAB = {
     },
     {
      "rank": 241,
-     "word": "può",
-     "pos": "v.",
-     "meaning": "他能",
-     "notes": "potere 的第三人称单数：può essere 可能是；può aiutarmi? 他能帮我吗？",
-     "examples": [
-      {
-       "it": "potere",
-       "zh": "的第三人称单数：può essere 可能是"
-      }
-     ],
+     "word": "lena",
+     "pos": "s.f.",
+     "meaning": "力气；喘息",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A1/0241.mp3"
     },
     {
@@ -5015,16 +4974,11 @@ window.VOCAB = {
     },
     {
      "rank": 301,
-     "word": "sarà",
-     "pos": "v.",
-     "meaning": "将会是",
-     "notes": "essere 的将来时第三人称：sarà a casa 他会在家；sarà vero? 会是真的吗？",
-     "examples": [
-      {
-       "it": "essere",
-       "zh": "的将来时第三人称：sarà a casa 他会在家"
-      }
-     ],
+     "word": "rancore",
+     "pos": "s.m.",
+     "meaning": "怨恨",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A1/0301.mp3"
     },
     {
@@ -8839,24 +8793,11 @@ window.VOCAB = {
     },
     {
      "rank": 519,
-     "word": "ciò",
-     "pos": "pron.",
-     "meaning": "这；那",
-     "notes": "ciò che 所……的；con ciò 因此；per ciò 因此",
-     "examples": [
-      {
-       "it": "ciò che",
-       "zh": "所……的"
-      },
-      {
-       "it": "con ciò",
-       "zh": "因此"
-      },
-      {
-       "it": "per ciò",
-       "zh": "因此"
-      }
-     ],
+     "word": "assassinio",
+     "pos": "s.",
+     "meaning": "杀人",
+     "notes": "高频补充词（替换重复项 “ciò”）",
+     "examples": [],
      "audio": "audio/A1/0519.mp3"
     },
     {
@@ -11344,24 +11285,11 @@ window.VOCAB = {
     },
     {
      "rank": 671,
-     "word": "città",
-     "pos": "s.",
-     "meaning": "城市",
-     "notes": "la città di Roma 罗马城；in città 在城里；centro città 市中心",
-     "examples": [
-      {
-       "it": "la città di Roma",
-       "zh": "罗马城"
-      },
-      {
-       "it": "in città",
-       "zh": "在城里"
-      },
-      {
-       "it": "centro città",
-       "zh": "市中心"
-      }
-     ],
+     "word": "ginnastica",
+     "pos": "agg.",
+     "meaning": "体操",
+     "notes": "高频补充词（替换重复项 “città”）",
+     "examples": [],
      "audio": "audio/A1/0671.mp3"
     },
     {
@@ -12287,24 +12215,11 @@ window.VOCAB = {
     },
     {
      "rank": 725,
-     "word": "giù",
-     "pos": "avv.",
-     "meaning": "向下",
-     "notes": "su e giù 上上下下；giù le mani 放下手；vieni giù 下来",
-     "examples": [
-      {
-       "it": "su e giù",
-       "zh": "上上下下"
-      },
-      {
-       "it": "giù le mani",
-       "zh": "放下手"
-      },
-      {
-       "it": "vieni giù",
-       "zh": "下来"
-      }
-     ],
+     "word": "adulta",
+     "pos": "s.",
+     "meaning": "成人",
+     "notes": "高频补充词（替换重复项 “giù”）",
+     "examples": [],
      "audio": "audio/A1/0725.mp3"
     },
     {
@@ -13295,16 +13210,11 @@ window.VOCAB = {
     },
     {
      "rank": 783,
-     "word": "però",
-     "pos": "cong.",
-     "meaning": "但是",
-     "notes": "无重音变体（标准 però）：è caro, pero bello 贵，但好看",
-     "examples": [
-      {
-       "it": "è caro, pero bello",
-       "zh": "贵，但好看"
-      }
-     ],
+     "word": "nausea",
+     "pos": "s.",
+     "meaning": "恶心",
+     "notes": "高频补充词（替换重复项 “però”）",
+     "examples": [],
      "audio": "audio/A1/0783.mp3"
     },
     {
@@ -13559,20 +13469,11 @@ window.VOCAB = {
     },
     {
      "rank": 799,
-     "word": "verità",
+     "word": "gentilezza",
      "pos": "s.",
-     "meaning": "真相；真理",
-     "notes": "dire la verità 说真话；la verità 真相",
-     "examples": [
-      {
-       "it": "dire la verità",
-       "zh": "说真话"
-      },
-      {
-       "it": "la verità",
-       "zh": "真相"
-      }
-     ],
+     "meaning": "温柔和蔼",
+     "notes": "高频补充词（替换重复项 “verità”）",
+     "examples": [],
      "audio": "audio/A1/0799.mp3"
     },
     {
@@ -16070,16 +15971,11 @@ window.VOCAB = {
     },
     {
      "rank": 954,
-     "word": "farà",
-     "pos": "v.",
-     "meaning": "他将做",
-     "notes": "fare 的将来时第三人称：farà caldo 会热的；che farà? 他会做什么？",
-     "examples": [
-      {
-       "it": "fare",
-       "zh": "的将来时第三人称：farà caldo 会热的"
-      }
-     ],
+     "word": "rinchiuso",
+     "pos": "s.",
+     "meaning": "锁定",
+     "notes": "高频补充词（替换重复项 “farà”）",
+     "examples": [],
      "audio": "audio/A1/0954.mp3"
     },
     {
@@ -16260,20 +16156,11 @@ window.VOCAB = {
     },
     {
      "rank": 965,
-     "word": "finché",
-     "pos": "cong.",
-     "meaning": "直到；只要",
-     "notes": "finché non 直到……才；finché vivo 只要我活着",
-     "examples": [
-      {
-       "it": "finché non",
-       "zh": "直到……才"
-      },
-      {
-       "it": "finché vivo",
-       "zh": "只要我活着"
-      }
-     ],
+     "word": "degno",
+     "pos": "agg.",
+     "meaning": "值得的",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A1/0965.mp3"
     },
     {
@@ -16765,20 +16652,11 @@ window.VOCAB = {
     },
     {
      "rank": 994,
-     "word": "sarò",
-     "pos": "v.",
-     "meaning": "我将是",
-     "notes": "essere 的将来时第一人称：sarò lì 我会在那；sarò felice 我会幸福的",
-     "examples": [
-      {
-       "it": "essere",
-       "zh": "的将来时第一人称：sarò lì 我会在那"
-      },
-      {
-       "it": "sarò felice",
-       "zh": "我会幸福的"
-      }
-     ],
+     "word": "multa",
+     "pos": "s.f.",
+     "meaning": "罚款",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A1/0994.mp3"
     },
     {
@@ -17584,16 +17462,11 @@ window.VOCAB = {
     },
     {
      "rank": 1051,
-     "word": "realtà",
-     "pos": "s.",
-     "meaning": "现实；实际",
-     "notes": "in realtà 实际上",
-     "examples": [
-      {
-       "it": "in realtà",
-       "zh": "实际上"
-      }
-     ],
+     "word": "colonna",
+     "pos": "s.f.",
+     "meaning": "柱子；专栏",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A2/1051.mp3"
     },
     {
@@ -18001,10 +17874,10 @@ window.VOCAB = {
     },
     {
      "rank": 1083,
-     "word": "cioè",
-     "pos": "cong.",
-     "meaning": "也就是说；即",
-     "notes": "解释说明用语",
+     "word": "oscurità",
+     "pos": "s.f.",
+     "meaning": "黑暗",
+     "notes": "高频补充词（替换重复项 “cioè”）",
      "examples": [],
      "audio": "audio/A2/1083.mp3"
     },
@@ -20240,16 +20113,11 @@ window.VOCAB = {
     },
     {
      "rank": 1261,
-     "word": "andrà",
-     "pos": "v.",
-     "meaning": "他将去（andare 将来时）",
-     "notes": "andrà bene 会好的",
-     "examples": [
-      {
-       "it": "andrà bene",
-       "zh": "会好的"
-      }
-     ],
+     "word": "disposta",
+     "pos": "s.",
+     "meaning": "愿意",
+     "notes": "高频补充词（替换重复项 “andrà”）",
+     "examples": [],
      "audio": "audio/A2/1261.mp3"
     },
     {
@@ -20559,16 +20427,11 @@ window.VOCAB = {
     },
     {
      "rank": 1287,
-     "word": "possibilità",
+     "word": "ritratto",
      "pos": "s.",
-     "meaning": "可能性；机会",
-     "notes": "possibilità di lavoro 工作机会",
-     "examples": [
-      {
-       "it": "possibilità di lavoro",
-       "zh": "工作机会"
-      }
-     ],
+     "meaning": "肖像",
+     "notes": "高频补充词（替换重复项 “possibilità”）",
+     "examples": [],
      "audio": "audio/A2/1287.mp3"
     },
     {
@@ -21161,16 +21024,11 @@ window.VOCAB = {
     },
     {
      "rank": 1335,
-     "word": "caffè",
-     "pos": "s.",
-     "meaning": "咖啡；咖啡馆",
-     "notes": "un caffè, per favore 请来杯咖啡",
-     "examples": [
-      {
-       "it": "un caffè, per favore",
-       "zh": "请来杯咖啡"
-      }
-     ],
+     "word": "selvaggio",
+     "pos": "agg.",
+     "meaning": "野生的",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A2/1335.mp3"
     },
     {
@@ -21762,10 +21620,10 @@ window.VOCAB = {
     },
     {
      "rank": 1383,
-     "word": "avrà",
-     "pos": "v.",
-     "meaning": "他将有（avrà 无重音变体）",
-     "notes": "拼写变体",
+     "word": "goccia",
+     "pos": "s.f.",
+     "meaning": "水滴",
+     "notes": "高频补充词（替换重复项）",
      "examples": [],
      "audio": "audio/A2/1383.mp3"
     },
@@ -22661,10 +22519,10 @@ window.VOCAB = {
     },
     {
      "rank": 1453,
-     "word": "perciò",
-     "pos": "cong.",
-     "meaning": "所以；因此",
-     "notes": "连接词",
+     "word": "cava",
+     "pos": "s.f.",
+     "meaning": "采石场",
+     "notes": "高频补充词（替换重复项）",
      "examples": [],
      "audio": "audio/A2/1453.mp3"
     },
@@ -23467,16 +23325,11 @@ window.VOCAB = {
     },
     {
      "rank": 1517,
-     "word": "verrà",
-     "pos": "v.",
-     "meaning": "他将要来（venire 将来时）",
-     "notes": "verrà domani 他明天来",
-     "examples": [
-      {
-       "it": "verrà domani",
-       "zh": "他明天来"
-      }
-     ],
+     "word": "mail",
+     "pos": "—",
+     "meaning": "电子邮件",
+     "notes": "高频补充词（替换重复项 “verrà”）",
+     "examples": [],
      "audio": "audio/A2/1517.mp3"
     },
     {
@@ -24462,16 +24315,11 @@ window.VOCAB = {
     },
     {
      "rank": 1597,
-     "word": "dirò",
-     "pos": "v.",
-     "meaning": "我将说（dire 将来时）",
-     "notes": "ti dirò tutto 我会告诉你一切",
-     "examples": [
-      {
-       "it": "ti dirò tutto",
-       "zh": "我会告诉你一切"
-      }
-     ],
+     "word": "compromesso",
+     "pos": "s.m.",
+     "meaning": "妥协",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/A2/1597.mp3"
     },
     {
@@ -24768,10 +24616,10 @@ window.VOCAB = {
     },
     {
      "rank": 1621,
-     "word": "laggiù",
-     "pos": "avv.",
-     "meaning": "在那边",
-     "notes": "指远处",
+     "word": "vena",
+     "pos": "s.",
+     "meaning": "静脉",
+     "notes": "高频补充词（替换重复项 “laggiù”）",
      "examples": [],
      "audio": "audio/A2/1621.mp3"
     },
@@ -26589,16 +26437,11 @@ window.VOCAB = {
     },
     {
      "rank": 1764,
-     "word": "metà",
+     "word": "consenso",
      "pos": "s.",
-     "meaning": "一半",
-     "notes": "a metà prezzo 半价",
-     "examples": [
-      {
-       "it": "a metà prezzo",
-       "zh": "半价"
-      }
-     ],
+     "meaning": "同意",
+     "notes": "高频补充词（替换重复项 “metà”）",
+     "examples": [],
      "audio": "audio/A2/1764.mp3"
     },
     {
@@ -26797,10 +26640,10 @@ window.VOCAB = {
     },
     {
      "rank": 1781,
-     "word": "gesù",
-     "pos": "人名",
-     "meaning": "耶稣（人名）",
-     "notes": "宗教人名",
+     "word": "spreco",
+     "pos": "s.",
+     "meaning": "废弃物",
+     "notes": "高频补充词（替换重复项 “gesù”）",
      "examples": [],
      "audio": "audio/A2/1781.mp3"
     },
@@ -29141,16 +28984,11 @@ window.VOCAB = {
     },
     {
      "rank": 1962,
-     "word": "andrò",
-     "pos": "v.",
-     "meaning": "我将去（andare 将来时）",
-     "notes": "andrò in vacanza 我要去度假",
-     "examples": [
-      {
-       "it": "andrò in vacanza",
-       "zh": "我要去度假"
-      }
-     ],
+     "word": "molo",
+     "pos": "s.",
+     "meaning": "码头",
+     "notes": "高频补充词（替换重复项 “andrò”）",
+     "examples": [],
      "audio": "audio/A2/1962.mp3"
     },
     {
@@ -29569,16 +29407,11 @@ window.VOCAB = {
     },
     {
      "rank": 1994,
-     "word": "avrò",
-     "pos": "v.",
-     "meaning": "我将有（avere 将来时）",
-     "notes": "avrò vent'anni 我将满二十岁",
-     "examples": [
-      {
-       "it": "avrò vent'anni",
-       "zh": "我将满二十岁"
-      }
-     ],
+     "word": "mento",
+     "pos": "s.",
+     "meaning": "颔",
+     "notes": "高频补充词（替换重复项 “avrò”）",
+     "examples": [],
      "audio": "audio/A2/1994.mp3"
     },
     {
@@ -30388,10 +30221,10 @@ window.VOCAB = {
     },
     {
      "rank": 2050,
-     "word": "età",
+     "word": "fissa",
      "pos": "s.",
-     "meaning": "年龄，时代",
-     "notes": "单复数同形；che età hai? 你多大了？",
+     "meaning": "确定",
+     "notes": "高频补充词（替换重复项 “età”）",
      "examples": [],
      "audio": "audio/B1/2050.mp3"
     },
@@ -31789,16 +31622,11 @@ window.VOCAB = {
     },
     {
      "rank": 2148,
-     "word": "potrà",
-     "pos": "v.",
-     "meaning": "将能够",
-     "notes": "potere 的将来时第三人称",
-     "examples": [
-      {
-       "it": "potere",
-       "zh": "的将来时第三人称"
-      }
-     ],
+     "word": "fama",
+     "pos": "s.",
+     "meaning": "出名",
+     "notes": "高频补充词（替换重复项 “potrà”）",
+     "examples": [],
      "audio": "audio/B1/2148.mp3"
     },
     {
@@ -33342,16 +33170,11 @@ window.VOCAB = {
     },
     {
      "rank": 2253,
-     "word": "società",
-     "pos": "s.",
-     "meaning": "社会；公司",
-     "notes": "società 的无重音拼写形式",
-     "examples": [
-      {
-       "it": "società",
-       "zh": "的无重音拼写形式"
-      }
-     ],
+     "word": "riabilitazione",
+     "pos": "s.f.",
+     "meaning": "康复",
+     "notes": "高频补充词（替换重复项 “società”）",
+     "examples": [],
      "audio": "audio/B1/2253.mp3"
     },
     {
@@ -33476,16 +33299,11 @@ window.VOCAB = {
     },
     {
      "rank": 2262,
-     "word": "vorrà",
-     "pos": "v.",
-     "meaning": "将想要",
-     "notes": "volere 的将来时第三人称",
-     "examples": [
-      {
-       "it": "volere",
-       "zh": "的将来时第三人称"
-      }
-     ],
+     "word": "elemento",
+     "pos": "s.",
+     "meaning": "元素",
+     "notes": "高频补充词（替换重复项 “vorrà”）",
+     "examples": [],
      "audio": "audio/B1/2262.mp3"
     },
     {
@@ -33965,16 +33783,11 @@ window.VOCAB = {
     },
     {
      "rank": 2296,
-     "word": "libertà",
-     "pos": "s.",
-     "meaning": "自由",
-     "notes": "libertà 的无重音拼写形式",
-     "examples": [
-      {
-       "it": "libertà",
-       "zh": "的无重音拼写形式"
-      }
-     ],
+     "word": "emozione",
+     "pos": "s.f.",
+     "meaning": "情感",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/B1/2296.mp3"
     },
     {
@@ -36473,16 +36286,11 @@ window.VOCAB = {
     },
     {
      "rank": 2477,
-     "word": "dovrò",
-     "pos": "v.",
-     "meaning": "我将必须",
-     "notes": "dovere 的将来时第一人称",
-     "examples": [
-      {
-       "it": "dovere",
-       "zh": "的将来时第一人称"
-      }
-     ],
+     "word": "corruzione",
+     "pos": "s.f.",
+     "meaning": "腐败",
+     "notes": "高频补充词（替换重复项 “dovrò”）",
+     "examples": [],
      "audio": "audio/B1/2477.mp3"
     },
     {
@@ -36698,16 +36506,11 @@ window.VOCAB = {
     },
     {
      "rank": 2492,
-     "word": "darò",
-     "pos": "v.",
-     "meaning": "我将给",
-     "notes": "dare 的将来时第一人称",
-     "examples": [
-      {
-       "it": "dare",
-       "zh": "的将来时第一人称"
-      }
-     ],
+     "word": "salvezza",
+     "pos": "s.",
+     "meaning": "拯救",
+     "notes": "高频补充词（替换重复项 “darò”）",
+     "examples": [],
      "audio": "audio/B1/2492.mp3"
     },
     {
@@ -37189,16 +36992,11 @@ window.VOCAB = {
     },
     {
      "rank": 2527,
-     "word": "dovrà",
-     "pos": "v.",
-     "meaning": "将必须",
-     "notes": "dovere 的将来时第三人称",
-     "examples": [
-      {
-       "it": "dovere",
-       "zh": "的将来时第三人称"
-      }
-     ],
+     "word": "round",
+     "pos": "—",
+     "meaning": "回合",
+     "notes": "高频补充词（替换重复项 “dovrà”）",
+     "examples": [],
      "audio": "audio/B1/2527.mp3"
     },
     {
@@ -37960,16 +37758,11 @@ window.VOCAB = {
     },
     {
      "rank": 2585,
-     "word": "succederà",
-     "pos": "v.",
-     "meaning": "将发生",
-     "notes": "succedere 的将来时第三人称",
-     "examples": [
-      {
-       "it": "succedere",
-       "zh": "的将来时第三人称"
-      }
-     ],
+     "word": "farmaco",
+     "pos": "s.",
+     "meaning": "药物",
+     "notes": "高频补充词（替换重复项 “succederà”）",
+     "examples": [],
      "audio": "audio/B1/2585.mp3"
     },
     {
@@ -41840,16 +41633,11 @@ window.VOCAB = {
     },
     {
      "rank": 2876,
-     "word": "università",
+     "word": "prato",
      "pos": "s.",
-     "meaning": "大学",
-     "notes": "università 的无重音拼写",
-     "examples": [
-      {
-       "it": "università",
-       "zh": "的无重音拼写"
-      }
-     ],
+     "meaning": "普拉托",
+     "notes": "高频补充词（替换重复项 “università”）",
+     "examples": [],
      "audio": "audio/B1/2876.mp3"
     },
     {
@@ -43149,16 +42937,11 @@ window.VOCAB = {
     },
     {
      "rank": 2978,
-     "word": "unità",
-     "pos": "s.",
-     "meaning": "单位；团结",
-     "notes": "unità di misura 计量单位",
-     "examples": [
-      {
-       "it": "unità di misura",
-       "zh": "计量单位"
-      }
-     ],
+     "word": "mercoledì",
+     "pos": "—",
+     "meaning": "周三",
+     "notes": "高频补充词（替换重复项 “unità”）",
+     "examples": [],
      "audio": "audio/B1/2978.mp3"
     },
     {
@@ -44750,16 +44533,11 @@ window.VOCAB = {
     },
     {
      "rank": 3094,
-     "word": "tornerà",
-     "pos": "v.",
-     "meaning": "他将回来",
-     "notes": "tornare 将来时",
-     "examples": [
-      {
-       "it": "tornare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "archivio",
+     "pos": "s.",
+     "meaning": "归档",
+     "notes": "高频补充词（替换重复项 “tornerà”）",
+     "examples": [],
      "audio": "audio/B2/3094.mp3"
     },
     {
@@ -45681,16 +45459,11 @@ window.VOCAB = {
     },
     {
      "rank": 3159,
-     "word": "opportunità",
-     "pos": "s.",
-     "meaning": "机会",
-     "notes": "opportunità di lavoro 就业机会",
-     "examples": [
-      {
-       "it": "opportunità di lavoro",
-       "zh": "就业机会"
-      }
-     ],
+     "word": "radar",
+     "pos": "—",
+     "meaning": "雷达",
+     "notes": "高频补充词（替换重复项 “opportunità”）",
+     "examples": [],
      "audio": "audio/B2/3159.mp3"
     },
     {
@@ -46680,16 +46453,11 @@ window.VOCAB = {
     },
     {
      "rank": 3231,
-     "word": "responsabilità",
-     "pos": "s.",
-     "meaning": "责任",
-     "notes": "responsabilità 的无重音拼写；完整形式 responsabilità",
-     "examples": [
-      {
-       "it": "responsabilità",
-       "zh": "的无重音拼写"
-      }
-     ],
+     "word": "curriculum",
+     "pos": "—",
+     "meaning": "課程",
+     "notes": "高频补充词（替换重复项 “responsabilità”）",
+     "examples": [],
      "audio": "audio/B2/3231.mp3"
     },
     {
@@ -47166,16 +46934,11 @@ window.VOCAB = {
     },
     {
      "rank": 3268,
-     "word": "attività",
+     "word": "campionato",
      "pos": "s.",
-     "meaning": "活动；活力",
-     "notes": "attività fisica 体育活动",
-     "examples": [
-      {
-       "it": "attività fisica",
-       "zh": "体育活动"
-      }
-     ],
+     "meaning": "高手",
+     "notes": "高频补充词（替换重复项 “attività”）",
+     "examples": [],
      "audio": "audio/B2/3268.mp3"
     },
     {
@@ -47391,16 +47154,11 @@ window.VOCAB = {
     },
     {
      "rank": 3284,
-     "word": "tornerò",
-     "pos": "v.",
-     "meaning": "我将回来",
-     "notes": "tornare 将来时",
-     "examples": [
-      {
-       "it": "tornare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "commercio",
+     "pos": "s.",
+     "meaning": "贸易",
+     "notes": "高频补充词（替换重复项 “tornerò”）",
+     "examples": [],
      "audio": "audio/B2/3284.mp3"
     },
     {
@@ -47872,16 +47630,11 @@ window.VOCAB = {
     },
     {
      "rank": 3319,
-     "word": "starà",
-     "pos": "v.",
-     "meaning": "他将待",
-     "notes": "stare 将来时",
-     "examples": [
-      {
-       "it": "stare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "clan",
+     "pos": "—",
+     "meaning": "族",
+     "notes": "高频补充词（替换重复项 “starà”）",
+     "examples": [],
      "audio": "audio/B2/3319.mp3"
     },
     {
@@ -48067,16 +47820,11 @@ window.VOCAB = {
     },
     {
      "rank": 3334,
-     "word": "potrò",
-     "pos": "v.",
-     "meaning": "我将能",
-     "notes": "potere 将来时",
-     "examples": [
-      {
-       "it": "potere",
-       "zh": "将来时"
-      }
-     ],
+     "word": "cuoco",
+     "pos": "s.",
+     "meaning": "厨师",
+     "notes": "高频补充词（替换重复项 “potrò”）",
+     "examples": [],
      "audio": "audio/B2/3334.mp3"
     },
     {
@@ -48570,16 +48318,11 @@ window.VOCAB = {
     },
     {
      "rank": 3372,
-     "word": "chissà",
-     "pos": "v.",
-     "meaning": "谁知道",
-     "notes": "chissà 的无重音拼写；完整形式 chissà",
-     "examples": [
-      {
-       "it": "chissà",
-       "zh": "的无重音拼写"
-      }
-     ],
+     "word": "torneo",
+     "pos": "s.",
+     "meaning": "锦标赛",
+     "notes": "高频补充词（替换重复项 “chissà”）",
+     "examples": [],
      "audio": "audio/B2/3372.mp3"
     },
     {
@@ -48768,16 +48511,11 @@ window.VOCAB = {
     },
     {
      "rank": 3387,
-     "word": "prenderò",
-     "pos": "v.",
-     "meaning": "我将拿",
-     "notes": "prendere 将来时",
-     "examples": [
-      {
-       "it": "prendere",
-       "zh": "将来时"
-      }
-     ],
+     "word": "classica",
+     "pos": "agg.",
+     "meaning": "經典",
+     "notes": "高频补充词（替换重复项 “prenderò”）",
+     "examples": [],
      "audio": "audio/B2/3387.mp3"
     },
     {
@@ -49022,16 +48760,11 @@ window.VOCAB = {
     },
     {
      "rank": 3406,
-     "word": "proprietà",
+     "word": "durata",
      "pos": "s.",
-     "meaning": "财产；特性",
-     "notes": "proprietà privata 私有财产",
-     "examples": [
-      {
-       "it": "proprietà privata",
-       "zh": "私有财产"
-      }
-     ],
+     "meaning": "持续时间",
+     "notes": "高频补充词（替换重复项 “proprietà”）",
+     "examples": [],
      "audio": "audio/B2/3406.mp3"
     },
     {
@@ -49567,16 +49300,11 @@ window.VOCAB = {
     },
     {
      "rank": 3447,
-     "word": "maestà",
-     "pos": "s.",
-     "meaning": "陛下",
-     "notes": "maestà 的无重音拼写；完整形式 maestà",
-     "examples": [
-      {
-       "it": "maestà",
-       "zh": "的无重音拼写"
-      }
-     ],
+     "word": "metropolitana",
+     "pos": "s.f.",
+     "meaning": "地铁",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/B2/3447.mp3"
     },
     {
@@ -51063,16 +50791,11 @@ window.VOCAB = {
     },
     {
      "rank": 3561,
-     "word": "lascerò",
-     "pos": "v.",
-     "meaning": "我将离开",
-     "notes": "lasciare 将来时",
-     "examples": [
-      {
-       "it": "lasciare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "cicatrice",
+     "pos": "s.",
+     "meaning": "疤痕",
+     "notes": "高频补充词（替换重复项 “lascerò”）",
+     "examples": [],
      "audio": "audio/B2/3561.mp3"
     },
     {
@@ -51938,16 +51661,11 @@ window.VOCAB = {
     },
     {
      "rank": 3632,
-     "word": "velocità",
+     "word": "saggezza",
      "pos": "s.",
-     "meaning": "速度",
-     "notes": "limite di velocità 限速",
-     "examples": [
-      {
-       "it": "limite di velocità",
-       "zh": "限速"
-      }
-     ],
+     "meaning": "智慧选择",
+     "notes": "高频补充词（替换重复项 “velocità”）",
+     "examples": [],
      "audio": "audio/B2/3632.mp3"
     },
     {
@@ -53392,16 +53110,11 @@ window.VOCAB = {
     },
     {
      "rank": 3747,
-     "word": "arriverà",
-     "pos": "v.",
-     "meaning": "他将到达",
-     "notes": "arrivare 将来时",
-     "examples": [
-      {
-       "it": "arrivare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "diamante",
+     "pos": "s.m.",
+     "meaning": "钻石",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/B2/3747.mp3"
     },
     {
@@ -53872,16 +53585,11 @@ window.VOCAB = {
     },
     {
      "rank": 3785,
-     "word": "dirà",
-     "pos": "v.",
-     "meaning": "他将说",
-     "notes": "dire 将来时",
-     "examples": [
-      {
-       "it": "dire",
-       "zh": "将来时"
-      }
-     ],
+     "word": "fenomeno",
+     "pos": "s.",
+     "meaning": "現象",
+     "notes": "高频补充词（替换重复项 “dirà”）",
+     "examples": [],
      "audio": "audio/B2/3785.mp3"
     },
     {
@@ -54839,16 +54547,11 @@ window.VOCAB = {
     },
     {
      "rank": 3859,
-     "word": "troverò",
-     "pos": "v.",
-     "meaning": "我将找到",
-     "notes": "trovare 将来时",
-     "examples": [
-      {
-       "it": "trovare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "sindacato",
+     "pos": "s.",
+     "meaning": "工会",
+     "notes": "高频补充词（替换重复项 “troverò”）",
+     "examples": [],
      "audio": "audio/B2/3859.mp3"
     },
     {
@@ -55513,10 +55216,10 @@ window.VOCAB = {
     },
     {
      "rank": 3911,
-     "word": "novità",
+     "word": "solitudine",
      "pos": "s.",
-     "meaning": "新闻，新事物",
-     "notes": "",
+     "meaning": "孤独",
+     "notes": "高频补充词（替换重复项 “novità”）",
      "examples": [],
      "audio": "audio/B2/3911.mp3"
     },
@@ -56129,16 +55832,11 @@ window.VOCAB = {
     },
     {
      "rank": 3958,
-     "word": "autorità",
-     "pos": "s.",
-     "meaning": "权威；当局",
-     "notes": "le autorità locali 地方当局",
-     "examples": [
-      {
-       "it": "le autorità locali",
-       "zh": "地方当局"
-      }
-     ],
+     "word": "scarica",
+     "pos": "agg.",
+     "meaning": "下载",
+     "notes": "高频补充词（替换重复项 “autorità”）",
+     "examples": [],
      "audio": "audio/B2/3958.mp3"
     },
     {
@@ -57262,16 +56960,11 @@ window.VOCAB = {
     },
     {
      "rank": 4042,
-     "word": "lassù",
-     "pos": "avv.",
-     "meaning": "在上面；那边",
-     "notes": "完整形式 lassù（缺重音）；là su 的合并",
-     "examples": [
-      {
-       "it": "là su",
-       "zh": "的合并"
-      }
-     ],
+     "word": "riconoscimento",
+     "pos": "s.",
+     "meaning": "奖品",
+     "notes": "高频补充词（替换重复项 “lassù”）",
+     "examples": [],
      "audio": "audio/C1/4042.mp3"
     },
     {
@@ -57353,10 +57046,10 @@ window.VOCAB = {
     },
     {
      "rank": 4048,
-     "word": "venerdì",
+     "word": "fiamma",
      "pos": "s.",
-     "meaning": "星期五",
-     "notes": "星期名",
+     "meaning": "火焰",
+     "notes": "高频补充词（替换重复项 “venerdì”）",
      "examples": [],
      "audio": "audio/C1/4048.mp3"
     },
@@ -57568,16 +57261,11 @@ window.VOCAB = {
     },
     {
      "rank": 4064,
-     "word": "darà",
-     "pos": "v.",
-     "meaning": "他将给",
-     "notes": "dare 将来时第三人称单数",
-     "examples": [
-      {
-       "it": "dare",
-       "zh": "将来时第三人称单数"
-      }
-     ],
+     "word": "applauso",
+     "pos": "s.m.",
+     "meaning": "掌声",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C1/4064.mp3"
     },
     {
@@ -57633,16 +57321,11 @@ window.VOCAB = {
     },
     {
      "rank": 4069,
-     "word": "verrò",
-     "pos": "v.",
-     "meaning": "我将要来",
-     "notes": "完整形式 verrò（缺重音）；venire 将来时",
-     "examples": [
-      {
-       "it": "venire",
-       "zh": "将来时"
-      }
-     ],
+     "word": "sordo",
+     "pos": "s.",
+     "meaning": "聾",
+     "notes": "高频补充词（替换重复项 “verrò”）",
+     "examples": [],
      "audio": "audio/C1/4069.mp3"
     },
     {
@@ -58447,16 +58130,11 @@ window.VOCAB = {
     },
     {
      "rank": 4130,
-     "word": "starò",
-     "pos": "v.",
-     "meaning": "我将待；我将处于",
-     "notes": "stare 将来时第一人称单数",
-     "examples": [
-      {
-       "it": "stare",
-       "zh": "将来时第一人称单数"
-      }
-     ],
+     "word": "volontario",
+     "pos": "s.m.",
+     "meaning": "志愿者",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C1/4130.mp3"
     },
     {
@@ -60722,16 +60400,11 @@ window.VOCAB = {
     },
     {
      "rank": 4294,
-     "word": "qualità",
-     "pos": "s.",
-     "meaning": "质量；品质",
-     "notes": "书面语；di alta qualità 高质量",
-     "examples": [
-      {
-       "it": "di alta qualità",
-       "zh": "高质量"
-      }
-     ],
+     "word": "web",
+     "pos": "s.f.",
+     "meaning": "网络",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C1/4294.mp3"
     },
     {
@@ -62079,16 +61752,11 @@ window.VOCAB = {
     },
     {
      "rank": 4393,
-     "word": "porterò",
-     "pos": "v.",
-     "meaning": "我将带",
-     "notes": "完整形式 porterò（缺重音）；portare 将来时",
-     "examples": [
-      {
-       "it": "portare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "commedia",
+     "pos": "s.",
+     "meaning": "喜剧",
+     "notes": "高频补充词（替换重复项 “porterò”）",
+     "examples": [],
      "audio": "audio/C1/4393.mp3"
     },
     {
@@ -62365,16 +62033,11 @@ window.VOCAB = {
     },
     {
      "rank": 4414,
-     "word": "capacità",
+     "word": "candela",
      "pos": "s.",
-     "meaning": "能力；容量；才能",
-     "notes": "书面语；capacità di apprendimento 学习能力",
-     "examples": [
-      {
-       "it": "capacità di apprendimento",
-       "zh": "学习能力"
-      }
-     ],
+     "meaning": "蜡烛",
+     "notes": "高频补充词（替换重复项 “capacità”）",
+     "examples": [],
      "audio": "audio/C1/4414.mp3"
     },
     {
@@ -62676,20 +62339,11 @@ window.VOCAB = {
     },
     {
      "rank": 4438,
-     "word": "servirà",
-     "pos": "v.",
-     "meaning": "将需要；将有用",
-     "notes": "servire 将来时；ti servirà 你会用得上的",
-     "examples": [
-      {
-       "it": "servire",
-       "zh": "将来时"
-      },
-      {
-       "it": "ti servirà",
-       "zh": "你会用得上的"
-      }
-     ],
+     "word": "nebbia",
+     "pos": "s.",
+     "meaning": "雾",
+     "notes": "高频补充词（替换重复项 “servirà”）",
+     "examples": [],
      "audio": "audio/C1/4438.mp3"
     },
     {
@@ -63192,16 +62846,11 @@ window.VOCAB = {
     },
     {
      "rank": 4474,
-     "word": "volontà",
+     "word": "animo",
      "pos": "s.",
-     "meaning": "意志；意愿",
-     "notes": "完整形式 volontà（缺重音）；书面语；buona volontà 善意",
-     "examples": [
-      {
-       "it": "buona volontà",
-       "zh": "善意"
-      }
-     ],
+     "meaning": "高興點",
+     "notes": "高频补充词（替换重复项 “volontà”）",
+     "examples": [],
      "audio": "audio/C1/4474.mp3"
     },
     {
@@ -63315,16 +62964,11 @@ window.VOCAB = {
     },
     {
      "rank": 4483,
-     "word": "finirà",
-     "pos": "v.",
-     "meaning": "将结束",
-     "notes": "finire 将来时第三人称单数（缺重音）",
-     "examples": [
-      {
-       "it": "finire",
-       "zh": "将来时第三人称单数（缺重音）"
-      }
-     ],
+     "word": "flusso",
+     "pos": "s.",
+     "meaning": "通量",
+     "notes": "高频补充词（替换重复项 “finirà”）",
+     "examples": [],
      "audio": "audio/C1/4483.mp3"
     },
     {
@@ -65315,16 +64959,11 @@ window.VOCAB = {
     },
     {
      "rank": 4624,
-     "word": "identità",
+     "word": "barone",
      "pos": "s.",
-     "meaning": "身份；同一性",
-     "notes": "正式用语；carta d'identità 身份证",
-     "examples": [
-      {
-       "it": "carta d'identità",
-       "zh": "身份证"
-      }
-     ],
+     "meaning": "男爵",
+     "notes": "高频补充词（替换重复项 “identità”）",
+     "examples": [],
      "audio": "audio/C1/4624.mp3"
     },
     {
@@ -66236,20 +65875,11 @@ window.VOCAB = {
     },
     {
      "rank": 4691,
-     "word": "piacerà",
-     "pos": "v.",
-     "meaning": "将喜欢",
-     "notes": "piacere 将来时第三人称单数；ti piacerà 你会喜欢的",
-     "examples": [
-      {
-       "it": "piacere",
-       "zh": "将来时第三人称单数"
-      },
-      {
-       "it": "ti piacerà",
-       "zh": "你会喜欢的"
-      }
-     ],
+     "word": "spedizione",
+     "pos": "s.f.",
+     "meaning": "托运",
+     "notes": "高频补充词（替换重复项 “piacerà”）",
+     "examples": [],
      "audio": "audio/C1/4691.mp3"
     },
     {
@@ -67439,16 +67069,11 @@ window.VOCAB = {
     },
     {
      "rank": 4779,
-     "word": "porterà",
-     "pos": "v.",
-     "meaning": "将带",
-     "notes": "完整形式 porterà（缺重音）；portare 将来时",
-     "examples": [
-      {
-       "it": "portare",
-       "zh": "将来时"
-      }
-     ],
+     "word": "bagnato",
+     "pos": "agg.",
+     "meaning": "湿的",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C1/4779.mp3"
     },
     {
@@ -68652,16 +68277,11 @@ window.VOCAB = {
     },
     {
      "rank": 4864,
-     "word": "morirà",
-     "pos": "v.",
-     "meaning": "将死",
-     "notes": "morire 将来时第三人称单数",
-     "examples": [
-      {
-       "it": "morire",
-       "zh": "将来时第三人称单数"
-      }
-     ],
+     "word": "formula",
+     "pos": "s.",
+     "meaning": "数学公式",
+     "notes": "高频补充词（替换重复项 “morirà”）",
+     "examples": [],
      "audio": "audio/C1/4864.mp3"
     },
     {
@@ -69662,10 +69282,10 @@ window.VOCAB = {
     },
     {
      "rank": 4938,
-     "word": "difficoltà",
+     "word": "infinito",
      "pos": "s.",
-     "meaning": "困难",
-     "notes": "完整形式 difficoltà（缺重音）；书面语",
+     "meaning": "无穷",
+     "notes": "高频补充词（替换重复项 “difficoltà”）",
      "examples": [],
      "audio": "audio/C1/4938.mp3"
     },
@@ -69882,10 +69502,10 @@ window.VOCAB = {
     },
     {
      "rank": 4954,
-     "word": "felicità",
+     "word": "sconfitta",
      "pos": "s.",
-     "meaning": "幸福；快乐",
-     "notes": "完整形式 felicità（缺重音）；书面语",
+     "meaning": "负",
+     "notes": "高频补充词（替换重复项 “felicità”）",
      "examples": [],
      "audio": "audio/C1/4954.mp3"
     },
@@ -70029,10 +69649,10 @@ window.VOCAB = {
     },
     {
      "rank": 4966,
-     "word": "lunedì",
-     "pos": "s.",
-     "meaning": "星期一",
-     "notes": "星期名",
+     "word": "approvazione",
+     "pos": "s.f.",
+     "meaning": "批准",
+     "notes": "高频补充词（替换重复项 “lunedì”）",
      "examples": [],
      "audio": "audio/C1/4966.mp3"
     },
@@ -71142,16 +70762,11 @@ window.VOCAB = {
     },
     {
      "rank": 5050,
-     "word": "saprà",
-     "pos": "v.",
-     "meaning": "他将知道",
-     "notes": "sapere 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "sapere",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "fata",
+     "pos": "s.",
+     "meaning": "小仙子",
+     "notes": "高频补充词（替换重复项 “saprà”）",
+     "examples": [],
      "audio": "audio/C2/5050.mp3"
     },
     {
@@ -72169,16 +71784,11 @@ window.VOCAB = {
     },
     {
      "rank": 5135,
-     "word": "pubblicità",
+     "word": "impulso",
      "pos": "s.",
-     "meaning": "广告",
-     "notes": "fare pubblicità 做广告",
-     "examples": [
-      {
-       "it": "fare pubblicità",
-       "zh": "做广告"
-      }
-     ],
+     "meaning": "冲动",
+     "notes": "高频补充词（替换重复项 “pubblicità”）",
+     "examples": [],
      "audio": "audio/C2/5135.mp3"
     },
     {
@@ -72270,16 +71880,11 @@ window.VOCAB = {
     },
     {
      "rank": 5144,
-     "word": "comunità",
-     "pos": "s.",
-     "meaning": "社区、共同体",
-     "notes": "comunità europea 欧洲共同体（正式用语）",
-     "examples": [
-      {
-       "it": "comunità europea",
-       "zh": "欧洲共同体（正式用语）"
-      }
-     ],
+     "word": "protagonista",
+     "pos": "s.m.",
+     "meaning": "主角",
+     "notes": "高频补充词（替换重复项 “comunità”）",
+     "examples": [],
      "audio": "audio/C2/5144.mp3"
     },
     {
@@ -72650,16 +72255,11 @@ window.VOCAB = {
     },
     {
      "rank": 5174,
-     "word": "parlerò",
-     "pos": "v.",
-     "meaning": "我将说、交谈",
-     "notes": "parlare 的将来时第一人称单数",
-     "examples": [
-      {
-       "it": "parlare",
-       "zh": "的将来时第一人称单数"
-      }
-     ],
+     "word": "supervisore",
+     "pos": "s.m.",
+     "meaning": "主管",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5174.mp3"
     },
     {
@@ -72752,16 +72352,11 @@ window.VOCAB = {
     },
     {
      "rank": 5182,
-     "word": "vedrò",
-     "pos": "v.",
-     "meaning": "我将看到",
-     "notes": "vedere 的将来时第一人称单数",
-     "examples": [
-      {
-       "it": "vedere",
-       "zh": "的将来时第一人称单数"
-      }
-     ],
+     "word": "deposizione",
+     "pos": "s.f.",
+     "meaning": "革职",
+     "notes": "高频补充词（替换重复项 “vedrò”）",
+     "examples": [],
      "audio": "audio/C2/5182.mp3"
     },
     {
@@ -73760,16 +73355,11 @@ window.VOCAB = {
     },
     {
      "rank": 5264,
-     "word": "aiuterà",
-     "pos": "v.",
-     "meaning": "将帮助",
-     "notes": "aiutare 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "aiutare",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "ego",
+     "pos": "s.m.",
+     "meaning": "自我",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5264.mp3"
     },
     {
@@ -74949,16 +74539,11 @@ window.VOCAB = {
     },
     {
      "rank": 5364,
-     "word": "chiamerò",
-     "pos": "v.",
-     "meaning": "我将打电话、称呼",
-     "notes": "chiamare 的将来时第一人称单数",
-     "examples": [
-      {
-       "it": "chiamare",
-       "zh": "的将来时第一人称单数"
-      }
-     ],
+     "word": "pirata",
+     "pos": "s.",
+     "meaning": "海盗",
+     "notes": "高频补充词（替换重复项 “chiamerò”）",
+     "examples": [],
      "audio": "audio/C2/5364.mp3"
     },
     {
@@ -75355,16 +74940,11 @@ window.VOCAB = {
     },
     {
      "rank": 5398,
-     "word": "ucciderà",
-     "pos": "v.",
-     "meaning": "将杀死",
-     "notes": "uccidere 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "uccidere",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "asso",
+     "pos": "s.m.",
+     "meaning": "王牌",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5398.mp3"
     },
     {
@@ -75599,16 +75179,11 @@ window.VOCAB = {
     },
     {
      "rank": 5418,
-     "word": "ucciderò",
-     "pos": "v.",
-     "meaning": "我将杀死",
-     "notes": "uccidere 的将来时第一人称单数",
-     "examples": [
-      {
-       "it": "uccidere",
-       "zh": "的将来时第一人称单数"
-      }
-     ],
+     "word": "sconto",
+     "pos": "s.",
+     "meaning": "折扣",
+     "notes": "高频补充词（替换重复项 “ucciderò”）",
+     "examples": [],
      "audio": "audio/C2/5418.mp3"
     },
     {
@@ -76423,16 +75998,11 @@ window.VOCAB = {
     },
     {
      "rank": 5489,
-     "word": "metterò",
-     "pos": "v.",
-     "meaning": "我将放",
-     "notes": "mettere 的将来时第一人称单数",
-     "examples": [
-      {
-       "it": "mettere",
-       "zh": "的将来时第一人称单数"
-      }
-     ],
+     "word": "latino",
+     "pos": "s.",
+     "meaning": "拉丁語",
+     "notes": "高频补充词（替换重复项 “metterò”）",
+     "examples": [],
      "audio": "audio/C2/5489.mp3"
     },
     {
@@ -77026,16 +76596,11 @@ window.VOCAB = {
     },
     {
      "rank": 5538,
-     "word": "accadrà",
-     "pos": "v.",
-     "meaning": "将发生",
-     "notes": "accadere 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "accadere",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "hobby",
+     "pos": "s.m.",
+     "meaning": "爱好",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5538.mp3"
     },
     {
@@ -77371,16 +76936,11 @@ window.VOCAB = {
     },
     {
      "rank": 5567,
-     "word": "troverà",
-     "pos": "v.",
-     "meaning": "将找到",
-     "notes": "trovare 的将来时第三人称单数；正字法应为 troverà（缺重音）",
-     "examples": [
-      {
-       "it": "trovare",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "bowling",
+     "pos": "s.m.",
+     "meaning": "保龄球",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5567.mp3"
     },
     {
@@ -78624,16 +78184,11 @@ window.VOCAB = {
     },
     {
      "rank": 5673,
-     "word": "funzionerà",
-     "pos": "v.",
-     "meaning": "将起作用",
-     "notes": "funzionare 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "funzionare",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "iniezione",
+     "pos": "s.f.",
+     "meaning": "注射",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5673.mp3"
     },
     {
@@ -78934,16 +78489,11 @@ window.VOCAB = {
     },
     {
      "rank": 5697,
-     "word": "pietà",
+     "word": "orbita",
      "pos": "s.",
-     "meaning": "怜悯、同情",
-     "notes": "pietà 的无重音变体",
-     "examples": [
-      {
-       "it": "pietà",
-       "zh": "的无重音变体"
-      }
-     ],
+     "meaning": "轨道",
+     "notes": "高频补充词（替换重复项 “pietà”）",
+     "examples": [],
      "audio": "audio/C2/5697.mp3"
     },
     {
@@ -79499,16 +79049,11 @@ window.VOCAB = {
     },
     {
      "rank": 5745,
-     "word": "andò",
-     "pos": "v.",
-     "meaning": "他/她去了",
-     "notes": "andare 的远过去时第三人称单数（书面/叙事）",
-     "examples": [
-      {
-       "it": "andare",
-       "zh": "的远过去时第三人称单数（书面/叙事）"
-      }
-     ],
+     "word": "pallone",
+     "pos": "s.",
+     "meaning": "是个气球",
+     "notes": "高频补充词（替换重复项 “andò”）",
+     "examples": [],
      "audio": "audio/C2/5745.mp3"
     },
     {
@@ -79776,16 +79321,11 @@ window.VOCAB = {
     },
     {
      "rank": 5768,
-     "word": "prenderà",
-     "pos": "v.",
-     "meaning": "将拿",
-     "notes": "prendere 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "prendere",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "professoressa",
+     "pos": "s.",
+     "meaning": "教授",
+     "notes": "高频补充词（替换重复项 “prenderà”）",
+     "examples": [],
      "audio": "audio/C2/5768.mp3"
     },
     {
@@ -79887,16 +79427,11 @@ window.VOCAB = {
     },
     {
      "rank": 5777,
-     "word": "vedrà",
-     "pos": "v.",
-     "meaning": "将看到",
-     "notes": "vedere 的将来时第三人称单数；正字法应为 vedrà（缺重音）",
-     "examples": [
-      {
-       "it": "vedere",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "espresso",
+     "pos": "s.m.",
+     "meaning": "浓缩咖啡",
+     "notes": "高频补充词（替换重复项）",
+     "examples": [],
      "audio": "audio/C2/5777.mp3"
     },
     {
@@ -81400,16 +80935,11 @@ window.VOCAB = {
     },
     {
      "rank": 5904,
-     "word": "diventerà",
-     "pos": "v.",
-     "meaning": "将变成",
-     "notes": "diventare 的将来时第三人称单数",
-     "examples": [
-      {
-       "it": "diventare",
-       "zh": "的将来时第三人称单数"
-      }
-     ],
+     "word": "lotteria",
+     "pos": "s.",
+     "meaning": "彩票",
+     "notes": "高频补充词（替换重复项 “diventerà”）",
+     "examples": [],
      "audio": "audio/C2/5904.mp3"
     },
     {
@@ -81608,16 +81138,11 @@ window.VOCAB = {
     },
     {
      "rank": 5921,
-     "word": "morì",
-     "pos": "v.",
-     "meaning": "他/她死了",
-     "notes": "morire 的远过去时第三人称单数（书面/叙事）",
-     "examples": [
-      {
-       "it": "morire",
-       "zh": "的远过去时第三人称单数（书面/叙事）"
-      }
-     ],
+     "word": "riferimento",
+     "pos": "s.",
+     "meaning": "编号",
+     "notes": "高频补充词（替换重复项 “morì”）",
+     "examples": [],
      "audio": "audio/C2/5921.mp3"
     },
     {

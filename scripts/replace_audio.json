@@ -1,0 +1,754 @@
+[
+ {
+  "level": "A1",
+  "rank": 86,
+  "old": "più",
+  "new": "pero",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A1",
+  "rank": 95,
+  "old": "perché",
+  "new": "metrò",
+  "pos": "—",
+  "meaning": "城市軌道交通系統"
+ },
+ {
+  "level": "A1",
+  "rank": 110,
+  "old": "così",
+  "new": "dicembre",
+  "pos": "s.",
+  "meaning": "十二月"
+ },
+ {
+  "level": "A1",
+  "rank": 213,
+  "old": "già",
+  "new": "freccia",
+  "pos": "s.",
+  "meaning": "箭"
+ },
+ {
+  "level": "A1",
+  "rank": 241,
+  "old": "può",
+  "new": "lena",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A1",
+  "rank": 301,
+  "old": "sarà",
+  "new": "rancore",
+  "pos": "s.m.",
+  "meaning": "-怨念"
+ },
+ {
+  "level": "A1",
+  "rank": 519,
+  "old": "ciò",
+  "new": "assassinio",
+  "pos": "s.",
+  "meaning": "杀人"
+ },
+ {
+  "level": "A1",
+  "rank": 671,
+  "old": "città",
+  "new": "ginnastica",
+  "pos": "agg.",
+  "meaning": "体操"
+ },
+ {
+  "level": "A1",
+  "rank": 725,
+  "old": "giù",
+  "new": "adulta",
+  "pos": "s.",
+  "meaning": "成人"
+ },
+ {
+  "level": "A1",
+  "rank": 783,
+  "old": "però",
+  "new": "nausea",
+  "pos": "s.",
+  "meaning": "恶心"
+ },
+ {
+  "level": "A1",
+  "rank": 799,
+  "old": "verità",
+  "new": "gentilezza",
+  "pos": "s.",
+  "meaning": "温柔和蔼"
+ },
+ {
+  "level": "A1",
+  "rank": 954,
+  "old": "farà",
+  "new": "rinchiuso",
+  "pos": "s.",
+  "meaning": "锁定"
+ },
+ {
+  "level": "A1",
+  "rank": 965,
+  "old": "finché",
+  "new": "degno",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A1",
+  "rank": 994,
+  "old": "sarò",
+  "new": "multa",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A2",
+  "rank": 1051,
+  "old": "realtà",
+  "new": "colonna",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A2",
+  "rank": 1083,
+  "old": "cioè",
+  "new": "oscurità",
+  "pos": "s.f.",
+  "meaning": "黑暗"
+ },
+ {
+  "level": "A2",
+  "rank": 1261,
+  "old": "andrà",
+  "new": "disposta",
+  "pos": "s.",
+  "meaning": "愿意"
+ },
+ {
+  "level": "A2",
+  "rank": 1287,
+  "old": "possibilità",
+  "new": "ritratto",
+  "pos": "s.",
+  "meaning": "肖像"
+ },
+ {
+  "level": "A2",
+  "rank": 1335,
+  "old": "caffè",
+  "new": "selvaggio",
+  "pos": "s.m.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A2",
+  "rank": 1383,
+  "old": "avrà",
+  "new": "goccia",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A2",
+  "rank": 1453,
+  "old": "perciò",
+  "new": "cava",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A2",
+  "rank": 1517,
+  "old": "verrà",
+  "new": "mail",
+  "pos": "—",
+  "meaning": "电子邮件"
+ },
+ {
+  "level": "A2",
+  "rank": 1597,
+  "old": "dirò",
+  "new": "compromesso",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "A2",
+  "rank": 1621,
+  "old": "laggiù",
+  "new": "vena",
+  "pos": "s.",
+  "meaning": "静脉"
+ },
+ {
+  "level": "A2",
+  "rank": 1764,
+  "old": "metà",
+  "new": "consenso",
+  "pos": "s.",
+  "meaning": "同意"
+ },
+ {
+  "level": "A2",
+  "rank": 1781,
+  "old": "gesù",
+  "new": "spreco",
+  "pos": "s.",
+  "meaning": "废弃物"
+ },
+ {
+  "level": "A2",
+  "rank": 1962,
+  "old": "andrò",
+  "new": "molo",
+  "pos": "s.",
+  "meaning": "码头"
+ },
+ {
+  "level": "A2",
+  "rank": 1994,
+  "old": "avrò",
+  "new": "mento",
+  "pos": "s.",
+  "meaning": "颔"
+ },
+ {
+  "level": "B1",
+  "rank": 2050,
+  "old": "età",
+  "new": "fissa",
+  "pos": "s.",
+  "meaning": "确定"
+ },
+ {
+  "level": "B1",
+  "rank": 2148,
+  "old": "potrà",
+  "new": "fama",
+  "pos": "s.",
+  "meaning": "出名"
+ },
+ {
+  "level": "B1",
+  "rank": 2253,
+  "old": "società",
+  "new": "riabilitazione",
+  "pos": "s.f.",
+  "meaning": "康复"
+ },
+ {
+  "level": "B1",
+  "rank": 2262,
+  "old": "vorrà",
+  "new": "elemento",
+  "pos": "s.",
+  "meaning": "元素"
+ },
+ {
+  "level": "B1",
+  "rank": 2296,
+  "old": "libertà",
+  "new": "emozione",
+  "pos": "s.f.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "B1",
+  "rank": 2477,
+  "old": "dovrò",
+  "new": "corruzione",
+  "pos": "s.f.",
+  "meaning": "腐败"
+ },
+ {
+  "level": "B1",
+  "rank": 2492,
+  "old": "darò",
+  "new": "salvezza",
+  "pos": "s.",
+  "meaning": "拯救"
+ },
+ {
+  "level": "B1",
+  "rank": 2527,
+  "old": "dovrà",
+  "new": "round",
+  "pos": "—",
+  "meaning": "回合"
+ },
+ {
+  "level": "B1",
+  "rank": 2585,
+  "old": "succederà",
+  "new": "farmaco",
+  "pos": "s.",
+  "meaning": "药物"
+ },
+ {
+  "level": "B1",
+  "rank": 2876,
+  "old": "università",
+  "new": "prato",
+  "pos": "s.",
+  "meaning": "普拉托"
+ },
+ {
+  "level": "B1",
+  "rank": 2978,
+  "old": "unità",
+  "new": "mercoledì",
+  "pos": "—",
+  "meaning": "周三"
+ },
+ {
+  "level": "B2",
+  "rank": 3094,
+  "old": "tornerà",
+  "new": "archivio",
+  "pos": "s.",
+  "meaning": "归档"
+ },
+ {
+  "level": "B2",
+  "rank": 3159,
+  "old": "opportunità",
+  "new": "radar",
+  "pos": "—",
+  "meaning": "雷达"
+ },
+ {
+  "level": "B2",
+  "rank": 3231,
+  "old": "responsabilità",
+  "new": "curriculum",
+  "pos": "—",
+  "meaning": "課程"
+ },
+ {
+  "level": "B2",
+  "rank": 3268,
+  "old": "attività",
+  "new": "campionato",
+  "pos": "s.",
+  "meaning": "高手"
+ },
+ {
+  "level": "B2",
+  "rank": 3284,
+  "old": "tornerò",
+  "new": "commercio",
+  "pos": "s.",
+  "meaning": "贸易"
+ },
+ {
+  "level": "B2",
+  "rank": 3319,
+  "old": "starà",
+  "new": "clan",
+  "pos": "—",
+  "meaning": "族"
+ },
+ {
+  "level": "B2",
+  "rank": 3334,
+  "old": "potrò",
+  "new": "cuoco",
+  "pos": "s.",
+  "meaning": "厨师"
+ },
+ {
+  "level": "B2",
+  "rank": 3372,
+  "old": "chissà",
+  "new": "torneo",
+  "pos": "s.",
+  "meaning": "锦标赛"
+ },
+ {
+  "level": "B2",
+  "rank": 3387,
+  "old": "prenderò",
+  "new": "classica",
+  "pos": "agg.",
+  "meaning": "經典"
+ },
+ {
+  "level": "B2",
+  "rank": 3406,
+  "old": "proprietà",
+  "new": "durata",
+  "pos": "s.",
+  "meaning": "持续时间"
+ },
+ {
+  "level": "B2",
+  "rank": 3447,
+  "old": "maestà",
+  "new": "metropolitana",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "B2",
+  "rank": 3561,
+  "old": "lascerò",
+  "new": "cicatrice",
+  "pos": "s.",
+  "meaning": "疤痕"
+ },
+ {
+  "level": "B2",
+  "rank": 3632,
+  "old": "velocità",
+  "new": "saggezza",
+  "pos": "s.",
+  "meaning": "智慧选择"
+ },
+ {
+  "level": "B2",
+  "rank": 3747,
+  "old": "arriverà",
+  "new": "diamante",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "B2",
+  "rank": 3785,
+  "old": "dirà",
+  "new": "fenomeno",
+  "pos": "s.",
+  "meaning": "現象"
+ },
+ {
+  "level": "B2",
+  "rank": 3859,
+  "old": "troverò",
+  "new": "sindacato",
+  "pos": "s.",
+  "meaning": "工会"
+ },
+ {
+  "level": "B2",
+  "rank": 3911,
+  "old": "novità",
+  "new": "solitudine",
+  "pos": "s.",
+  "meaning": "孤独"
+ },
+ {
+  "level": "B2",
+  "rank": 3958,
+  "old": "autorità",
+  "new": "scarica",
+  "pos": "agg.",
+  "meaning": "下载"
+ },
+ {
+  "level": "C1",
+  "rank": 4042,
+  "old": "lassù",
+  "new": "riconoscimento",
+  "pos": "s.",
+  "meaning": "奖品"
+ },
+ {
+  "level": "C1",
+  "rank": 4048,
+  "old": "venerdì",
+  "new": "fiamma",
+  "pos": "s.",
+  "meaning": "火焰"
+ },
+ {
+  "level": "C1",
+  "rank": 4064,
+  "old": "darà",
+  "new": "applauso",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C1",
+  "rank": 4069,
+  "old": "verrò",
+  "new": "sordo",
+  "pos": "s.",
+  "meaning": "聾"
+ },
+ {
+  "level": "C1",
+  "rank": 4130,
+  "old": "starò",
+  "new": "volontario",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C1",
+  "rank": 4294,
+  "old": "qualità",
+  "new": "web",
+  "pos": "—",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C1",
+  "rank": 4393,
+  "old": "porterò",
+  "new": "commedia",
+  "pos": "s.",
+  "meaning": "喜剧"
+ },
+ {
+  "level": "C1",
+  "rank": 4414,
+  "old": "capacità",
+  "new": "candela",
+  "pos": "s.",
+  "meaning": "蜡烛"
+ },
+ {
+  "level": "C1",
+  "rank": 4438,
+  "old": "servirà",
+  "new": "nebbia",
+  "pos": "s.",
+  "meaning": "雾"
+ },
+ {
+  "level": "C1",
+  "rank": 4474,
+  "old": "volontà",
+  "new": "animo",
+  "pos": "s.",
+  "meaning": "高興點"
+ },
+ {
+  "level": "C1",
+  "rank": 4483,
+  "old": "finirà",
+  "new": "flusso",
+  "pos": "s.",
+  "meaning": "通量"
+ },
+ {
+  "level": "C1",
+  "rank": 4624,
+  "old": "identità",
+  "new": "barone",
+  "pos": "s.",
+  "meaning": "男爵"
+ },
+ {
+  "level": "C1",
+  "rank": 4691,
+  "old": "piacerà",
+  "new": "spedizione",
+  "pos": "s.f.",
+  "meaning": "托运"
+ },
+ {
+  "level": "C1",
+  "rank": 4779,
+  "old": "porterà",
+  "new": "bagnato",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C1",
+  "rank": 4864,
+  "old": "morirà",
+  "new": "formula",
+  "pos": "s.",
+  "meaning": "数学公式"
+ },
+ {
+  "level": "C1",
+  "rank": 4938,
+  "old": "difficoltà",
+  "new": "infinito",
+  "pos": "s.",
+  "meaning": "无穷"
+ },
+ {
+  "level": "C1",
+  "rank": 4954,
+  "old": "felicità",
+  "new": "sconfitta",
+  "pos": "s.",
+  "meaning": "负"
+ },
+ {
+  "level": "C1",
+  "rank": 4966,
+  "old": "lunedì",
+  "new": "approvazione",
+  "pos": "s.f.",
+  "meaning": "批准"
+ },
+ {
+  "level": "C2",
+  "rank": 5050,
+  "old": "saprà",
+  "new": "fata",
+  "pos": "s.",
+  "meaning": "小仙子"
+ },
+ {
+  "level": "C2",
+  "rank": 5135,
+  "old": "pubblicità",
+  "new": "impulso",
+  "pos": "s.",
+  "meaning": "冲动"
+ },
+ {
+  "level": "C2",
+  "rank": 5144,
+  "old": "comunità",
+  "new": "protagonista",
+  "pos": "s.m.",
+  "meaning": "主角"
+ },
+ {
+  "level": "C2",
+  "rank": 5174,
+  "old": "parlerò",
+  "new": "supervisore",
+  "pos": "s.m.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5182,
+  "old": "vedrò",
+  "new": "deposizione",
+  "pos": "s.f.",
+  "meaning": "革职"
+ },
+ {
+  "level": "C2",
+  "rank": 5264,
+  "old": "aiuterà",
+  "new": "ego",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5364,
+  "old": "chiamerò",
+  "new": "pirata",
+  "pos": "s.",
+  "meaning": "海盗"
+ },
+ {
+  "level": "C2",
+  "rank": 5398,
+  "old": "ucciderà",
+  "new": "asso",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5418,
+  "old": "ucciderò",
+  "new": "sconto",
+  "pos": "s.",
+  "meaning": "折扣"
+ },
+ {
+  "level": "C2",
+  "rank": 5489,
+  "old": "metterò",
+  "new": "latino",
+  "pos": "s.",
+  "meaning": "拉丁語"
+ },
+ {
+  "level": "C2",
+  "rank": 5538,
+  "old": "accadrà",
+  "new": "hobby",
+  "pos": "—",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5567,
+  "old": "troverà",
+  "new": "bowling",
+  "pos": "—",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5673,
+  "old": "funzionerà",
+  "new": "iniezione",
+  "pos": "s.f.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5697,
+  "old": "pietà",
+  "new": "orbita",
+  "pos": "s.",
+  "meaning": "轨道"
+ },
+ {
+  "level": "C2",
+  "rank": 5745,
+  "old": "andò",
+  "new": "pallone",
+  "pos": "s.",
+  "meaning": "是个气球"
+ },
+ {
+  "level": "C2",
+  "rank": 5768,
+  "old": "prenderà",
+  "new": "professoressa",
+  "pos": "s.",
+  "meaning": "教授"
+ },
+ {
+  "level": "C2",
+  "rank": 5777,
+  "old": "vedrà",
+  "new": "espresso",
+  "pos": "s.",
+  "meaning": "（高频补充词，释义待补充）"
+ },
+ {
+  "level": "C2",
+  "rank": 5904,
+  "old": "diventerà",
+  "new": "lotteria",
+  "pos": "s.",
+  "meaning": "彩票"
+ },
+ {
+  "level": "C2",
+  "rank": 5921,
+  "old": "morì",
+  "new": "riferimento",
+  "pos": "s.",
+  "meaning": "编号"
+ }
+]

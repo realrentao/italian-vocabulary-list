@@ -1,0 +1,632 @@
+[
+ {
+  "level": "A1",
+  "rank": 59,
+  "old": "perche",
+  "new": "perché"
+ },
+ {
+  "level": "A1",
+  "rank": 77,
+  "old": "piu",
+  "new": "più"
+ },
+ {
+  "level": "A1",
+  "rank": 84,
+  "old": "cosi",
+  "new": "così"
+ },
+ {
+  "level": "A1",
+  "rank": 151,
+  "old": "gia",
+  "new": "già"
+ },
+ {
+  "level": "A1",
+  "rank": 240,
+  "old": "puo",
+  "new": "può"
+ },
+ {
+  "level": "A1",
+  "rank": 277,
+  "old": "sara",
+  "new": "sarà"
+ },
+ {
+  "level": "A1",
+  "rank": 341,
+  "old": "cio",
+  "new": "ciò"
+ },
+ {
+  "level": "A1",
+  "rank": 572,
+  "old": "cioe",
+  "new": "cioè"
+ },
+ {
+  "level": "A1",
+  "rank": 590,
+  "old": "citta",
+  "new": "città"
+ },
+ {
+  "level": "A1",
+  "rank": 669,
+  "old": "verita",
+  "new": "verità"
+ },
+ {
+  "level": "A1",
+  "rank": 696,
+  "old": "giu",
+  "new": "giù"
+ },
+ {
+  "level": "A1",
+  "rank": 706,
+  "old": "realta",
+  "new": "realtà"
+ },
+ {
+  "level": "A1",
+  "rank": 737,
+  "old": "finche",
+  "new": "finché"
+ },
+ {
+  "level": "A1",
+  "rank": 783,
+  "old": "pero",
+  "new": "però"
+ },
+ {
+  "level": "A1",
+  "rank": 847,
+  "old": "fara",
+  "new": "farà"
+ },
+ {
+  "level": "A1",
+  "rank": 869,
+  "old": "saro",
+  "new": "sarò"
+ },
+ {
+  "level": "A1",
+  "rank": 983,
+  "old": "andra",
+  "new": "andrà"
+ },
+ {
+  "level": "A2",
+  "rank": 1042,
+  "old": "possibilita",
+  "new": "possibilità"
+ },
+ {
+  "level": "A2",
+  "rank": 1104,
+  "old": "percio",
+  "new": "perciò"
+ },
+ {
+  "level": "A2",
+  "rank": 1266,
+  "old": "caffe",
+  "new": "caffè"
+ },
+ {
+  "level": "A2",
+  "rank": 1308,
+  "old": "gesu",
+  "new": "gesù"
+ },
+ {
+  "level": "A2",
+  "rank": 1348,
+  "old": "diro",
+  "new": "dirò"
+ },
+ {
+  "level": "A2",
+  "rank": 1362,
+  "old": "meta",
+  "new": "metà"
+ },
+ {
+  "level": "A2",
+  "rank": 1383,
+  "old": "avra",
+  "new": "avrà"
+ },
+ {
+  "level": "A2",
+  "rank": 1489,
+  "old": "verra",
+  "new": "verrà"
+ },
+ {
+  "level": "A2",
+  "rank": 1585,
+  "old": "andro",
+  "new": "andrò"
+ },
+ {
+  "level": "A2",
+  "rank": 1600,
+  "old": "laggiu",
+  "new": "laggiù"
+ },
+ {
+  "level": "A2",
+  "rank": 1671,
+  "old": "avro",
+  "new": "avrò"
+ },
+ {
+  "level": "A2",
+  "rank": 1998,
+  "old": "eta",
+  "new": "età"
+ },
+ {
+  "level": "B1",
+  "rank": 2021,
+  "old": "succedera",
+  "new": "succederà"
+ },
+ {
+  "level": "B1",
+  "rank": 2081,
+  "old": "unita",
+  "new": "unità"
+ },
+ {
+  "level": "B1",
+  "rank": 2131,
+  "old": "potra",
+  "new": "potrà"
+ },
+ {
+  "level": "B1",
+  "rank": 2132,
+  "old": "vorra",
+  "new": "vorrà"
+ },
+ {
+  "level": "B1",
+  "rank": 2170,
+  "old": "dovro",
+  "new": "dovrò"
+ },
+ {
+  "level": "B1",
+  "rank": 2253,
+  "old": "societa",
+  "new": "società"
+ },
+ {
+  "level": "B1",
+  "rank": 2296,
+  "old": "liberta",
+  "new": "libertà"
+ },
+ {
+  "level": "B1",
+  "rank": 2415,
+  "old": "daro",
+  "new": "darò"
+ },
+ {
+  "level": "B1",
+  "rank": 2427,
+  "old": "dovra",
+  "new": "dovrà"
+ },
+ {
+  "level": "B1",
+  "rank": 2542,
+  "old": "stara",
+  "new": "starà"
+ },
+ {
+  "level": "B1",
+  "rank": 2661,
+  "old": "opportunita",
+  "new": "opportunità"
+ },
+ {
+  "level": "B1",
+  "rank": 2719,
+  "old": "attivita",
+  "new": "attività"
+ },
+ {
+  "level": "B1",
+  "rank": 2776,
+  "old": "venerdi",
+  "new": "venerdì"
+ },
+ {
+  "level": "B1",
+  "rank": 2793,
+  "old": "lascero",
+  "new": "lascerò"
+ },
+ {
+  "level": "B1",
+  "rank": 2849,
+  "old": "prendero",
+  "new": "prenderò"
+ },
+ {
+  "level": "B1",
+  "rank": 2876,
+  "old": "universita",
+  "new": "università"
+ },
+ {
+  "level": "B1",
+  "rank": 2886,
+  "old": "proprieta",
+  "new": "proprietà"
+ },
+ {
+  "level": "B2",
+  "rank": 3041,
+  "old": "tornera",
+  "new": "tornerà"
+ },
+ {
+  "level": "B2",
+  "rank": 3044,
+  "old": "staro",
+  "new": "starò"
+ },
+ {
+  "level": "B2",
+  "rank": 3162,
+  "old": "tornero",
+  "new": "tornerò"
+ },
+ {
+  "level": "B2",
+  "rank": 3167,
+  "old": "potro",
+  "new": "potrò"
+ },
+ {
+  "level": "B2",
+  "rank": 3231,
+  "old": "responsabilita",
+  "new": "responsabilità"
+ },
+ {
+  "level": "B2",
+  "rank": 3372,
+  "old": "chissa",
+  "new": "chissà"
+ },
+ {
+  "level": "B2",
+  "rank": 3391,
+  "old": "servira",
+  "new": "servirà"
+ },
+ {
+  "level": "B2",
+  "rank": 3423,
+  "old": "dira",
+  "new": "dirà"
+ },
+ {
+  "level": "B2",
+  "rank": 3441,
+  "old": "trovero",
+  "new": "troverò"
+ },
+ {
+  "level": "B2",
+  "rank": 3447,
+  "old": "maesta",
+  "new": "maestà"
+ },
+ {
+  "level": "B2",
+  "rank": 3485,
+  "old": "identita",
+  "new": "identità"
+ },
+ {
+  "level": "B2",
+  "rank": 3519,
+  "old": "velocita",
+  "new": "velocità"
+ },
+ {
+  "level": "B2",
+  "rank": 3543,
+  "old": "onesta",
+  "new": "onestà"
+ },
+ {
+  "level": "B2",
+  "rank": 3640,
+  "old": "arrivera",
+  "new": "arriverà"
+ },
+ {
+  "level": "B2",
+  "rank": 3644,
+  "old": "novita",
+  "new": "novità"
+ },
+ {
+  "level": "B2",
+  "rank": 3656,
+  "old": "lunedi",
+  "new": "lunedì"
+ },
+ {
+  "level": "B2",
+  "rank": 3888,
+  "old": "funzionera",
+  "new": "funzionerà"
+ },
+ {
+  "level": "B2",
+  "rank": 3907,
+  "old": "dara",
+  "new": "darà"
+ },
+ {
+  "level": "B2",
+  "rank": 3949,
+  "old": "autorita",
+  "new": "autorità"
+ },
+ {
+  "level": "C1",
+  "rank": 4042,
+  "old": "lassu",
+  "new": "lassù"
+ },
+ {
+  "level": "C1",
+  "rank": 4055,
+  "old": "chiamero",
+  "new": "chiamerò"
+ },
+ {
+  "level": "C1",
+  "rank": 4069,
+  "old": "verro",
+  "new": "verrò"
+ },
+ {
+  "level": "C1",
+  "rank": 4076,
+  "old": "portero",
+  "new": "porterò"
+ },
+ {
+  "level": "C1",
+  "rank": 4077,
+  "old": "qualita",
+  "new": "qualità"
+ },
+ {
+  "level": "C1",
+  "rank": 4121,
+  "old": "capacita",
+  "new": "capacità"
+ },
+ {
+  "level": "C1",
+  "rank": 4152,
+  "old": "finira",
+  "new": "finirà"
+ },
+ {
+  "level": "C1",
+  "rank": 4178,
+  "old": "pipi",
+  "new": "pipì"
+ },
+ {
+  "level": "C1",
+  "rank": 4193,
+  "old": "uccidera",
+  "new": "ucciderà"
+ },
+ {
+  "level": "C1",
+  "rank": 4206,
+  "old": "piacera",
+  "new": "piacerà"
+ },
+ {
+  "level": "C1",
+  "rank": 4316,
+  "old": "pubblicita",
+  "new": "pubblicità"
+ },
+ {
+  "level": "C1",
+  "rank": 4411,
+  "old": "abilita",
+  "new": "abilità"
+ },
+ {
+  "level": "C1",
+  "rank": 4437,
+  "old": "morira",
+  "new": "morirà"
+ },
+ {
+  "level": "C1",
+  "rank": 4474,
+  "old": "volonta",
+  "new": "volontà"
+ },
+ {
+  "level": "C1",
+  "rank": 4495,
+  "old": "aiutera",
+  "new": "aiuterà"
+ },
+ {
+  "level": "C1",
+  "rank": 4499,
+  "old": "parlero",
+  "new": "parlerò"
+ },
+ {
+  "level": "C1",
+  "rank": 4568,
+  "old": "comunita",
+  "new": "comunità"
+ },
+ {
+  "level": "C1",
+  "rank": 4662,
+  "old": "accadra",
+  "new": "accadrà"
+ },
+ {
+  "level": "C1",
+  "rank": 4704,
+  "old": "martedi",
+  "new": "martedì"
+ },
+ {
+  "level": "C1",
+  "rank": 4749,
+  "old": "mettero",
+  "new": "metterò"
+ },
+ {
+  "level": "C1",
+  "rank": 4779,
+  "old": "portera",
+  "new": "porterà"
+ },
+ {
+  "level": "C1",
+  "rank": 4810,
+  "old": "giovedi",
+  "new": "giovedì"
+ },
+ {
+  "level": "C1",
+  "rank": 4818,
+  "old": "sapra",
+  "new": "saprà"
+ },
+ {
+  "level": "C1",
+  "rank": 4845,
+  "old": "vedro",
+  "new": "vedrò"
+ },
+ {
+  "level": "C1",
+  "rank": 4938,
+  "old": "difficolta",
+  "new": "difficoltà"
+ },
+ {
+  "level": "C1",
+  "rank": 4954,
+  "old": "felicita",
+  "new": "felicità"
+ },
+ {
+  "level": "C1",
+  "rank": 4967,
+  "old": "mori",
+  "new": "morì"
+ },
+ {
+  "level": "C1",
+  "rank": 4979,
+  "old": "uccidero",
+  "new": "ucciderò"
+ },
+ {
+  "level": "C1",
+  "rank": 4980,
+  "old": "ando",
+  "new": "andò"
+ },
+ {
+  "level": "C2",
+  "rank": 5045,
+  "old": "passera",
+  "new": "passerà"
+ },
+ {
+  "level": "C2",
+  "rank": 5333,
+  "old": "chiedero",
+  "new": "chiederò"
+ },
+ {
+  "level": "C2",
+  "rank": 5438,
+  "old": "quaggiu",
+  "new": "quaggiù"
+ },
+ {
+  "level": "C2",
+  "rank": 5444,
+  "old": "prendera",
+  "new": "prenderà"
+ },
+ {
+  "level": "C2",
+  "rank": 5567,
+  "old": "trovera",
+  "new": "troverà"
+ },
+ {
+  "level": "C2",
+  "rank": 5693,
+  "old": "quantita",
+  "new": "quantità"
+ },
+ {
+  "level": "C2",
+  "rank": 5697,
+  "old": "pieta",
+  "new": "pietà"
+ },
+ {
+  "level": "C2",
+  "rank": 5777,
+  "old": "vedra",
+  "new": "vedrà"
+ },
+ {
+  "level": "C2",
+  "rank": 5829,
+  "old": "diventera",
+  "new": "diventerà"
+ },
+ {
+  "level": "C2",
+  "rank": 5832,
+  "old": "probabilita",
+  "new": "probabilità"
+ },
+ {
+  "level": "C2",
+  "rank": 5913,
+  "old": "priorita",
+  "new": "priorità"
+ }
+]

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Italiano 6000 · 意大利语词汇学习</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="flag-dot g"></span><span class="flag-dot w"></span><span class="flag-dot r"></span>
+      <div class="brand-text">
+        <strong>Italiano 6000</strong>
+        <small>A1–C2 高频词汇 · 听力 + 记忆</small>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="reviewBell" class="review-bell hidden" title="待复习提醒">🔔 <span id="reviewCount">0</span></button>
+      <button id="themeToggle" class="icon-btn" title="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <!-- 等级快速切换 -->
+  <nav class="levelbar" id="levelBar"></nav>
+
+  <!-- 主体 -->
+  <div class="layout">
+    <!-- 侧边导航 -->
+    <aside class="sidebar">
+      <button class="nav-btn active" data-view="browse"><span class="ni">📚</span> 浏览学习</button>
+      <button class="nav-btn" data-view="cards"><span class="ni">🃏</span> 单词卡片</button>
+      <button class="nav-btn" data-view="test"><span class="ni">✍️</span> 拼写测试</button>
+      <button class="nav-btn" data-view="wrong"><span class="ni">⭐</span> 错题本 <span id="wrongBadge" class="badge">0</span></button>
+      <button class="nav-btn" data-view="progress"><span class="ni">📈</span> 学习进度</button>
+
+      <div class="sidebar-section">
+        <div class="ss-title">当前等级</div>
+        <select id="levelSelect" class="select"></select>
+      </div>
+    </aside>
+
+    <!-- 内容区 -->
+    <main class="content">
+      <!-- 浏览学习 -->
+      <section id="view-browse" class="view active">
+        <div class="view-head">
+          <h2 id="browseTitle">浏览学习</h2>
+          <div class="search-wrap">
+            <input id="searchInput" class="search" type="search" placeholder="搜索意大利语或中文释义…" />
+          </div>
+        </div>
+        <div class="filter-row" id="browseFilters">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="new">未学</button>
+          <button class="chip" data-filter="learning">学习中</button>
+          <button class="chip" data-filter="known">已掌握</button>
+          <button class="chip" data-filter="wrong">错题</button>
+        </div>
+        <div id="browseList" class="browse-list"></div>
+        <div id="browseEmpty" class="empty hidden">没有匹配的单词。</div>
+      </section>
+
+      <!-- 单词卡片 -->
+      <section id="view-cards" class="view">
+        <div class="view-head">
+          <h2>单词卡片 · 翻转记忆</h2>
+          <div class="toolbar">
+            <label>范围
+              <select id="cardScope" class="select">
+                <option value="all">本等级全部</option>
+                <option value="due">待复习</option>
+                <option value="wrong">仅错题</option>
+                <option value="new">未学过</option>
+              </select>
+            </label>
+            <button id="cardShuffle" class="btn ghost">🔀 打乱</button>
+          </div>
+        </div>
+        <div id="cardArea" class="card-area"></div>
+        <div id="cardDone" class="card-done hidden">
+          <h3>🎉 本轮完成！</h3>
+          <p id="cardDoneStats"></p>
+          <button class="btn primary" data-go="cards">再来一轮</button>
+        </div>
+      </section>
+
+      <!-- 拼写测试 -->
+      <section id="view-test" class="view">
+        <div class="view-head">
+          <h2>拼写测试</h2>
+          <div class="toolbar">
+            <label>题量
+              <select id="testCount" class="select">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="30">30</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+            <label>范围
+              <select id="testScope" class="select">
+                <option value="all">本等级全部</option>
+                <option value="due">待复习</option>
+                <option value="wrong">仅错题</option>
+              </select>
+            </label>
+            <button id="testStart" class="btn primary">开始测试</button>
+          </div>
+        </div>
+        <div id="testArea"></div>
+      </section>
+
+      <!-- 错题本 -->
+      <section id="view-wrong" class="view">
+        <div class="view-head">
+          <h2>错题本</h2>
+          <div class="toolbar">
+            <button id="wrongReview" class="btn primary">⭐ 复习错题</button>
+            <button id="wrongClear" class="btn ghost danger">清空错题本</button>
+          </div>
+        </div>
+        <div id="wrongList" class="browse-list"></div>
+        <div id="wrongEmpty" class="empty hidden">错题本是空的。测试或卡片中答错的词会自动收集到这里。</div>
+      </section>
+
+      <!-- 进度 -->
+      <section id="view-progress" class="view">
+        <div class="view-head"><h2>学习进度</h2></div>
+        <div id="progressArea"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 单词详情模态 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body">
+      <button class="modal-close" data-close>×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data/vocab_data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -155,32 +155,53 @@
 
   /* ---------- browse ---------- */
   function renderBrowse() {
-    document.getElementById("browseTitle").textContent = V.levels[currentLevel].title;
+    const titleEl = document.getElementById("browseTitle");
     const list = document.getElementById("browseList");
     const empty = document.getElementById("browseEmpty");
     const q = browseQuery.trim().toLowerCase();
-    const words = levelWords(currentLevel).filter(w => {
-      const e = entry(currentLevel, w.rank);
-      if (browseFilter === "new" && e.status !== "new") return false;
-      if (browseFilter === "learning" && e.status !== "learning") return false;
-      if (browseFilter === "known" && e.status !== "known") return false;
-      if (browseFilter === "wrong" && !e.wrong) return false;
-      if (q) {
-        const hay = (w.word + " " + w.meaning + " " + w.notes).toLowerCase();
-        if (!hay.includes(q)) return false;
+    let items;
+    if (q) {
+      titleEl.textContent = "全局搜索：" + browseQuery.trim();
+      items = [];
+      for (const lvl of LEVELS) {
+        for (const w of levelWords(lvl)) {
+          const e = entry(lvl, w.rank);
+          if (browseFilter === "new" && e.status !== "new") continue;
+          if (browseFilter === "learning" && e.status !== "learning") continue;
+          if (browseFilter === "known" && e.status !== "known") continue;
+          if (browseFilter === "wrong" && !e.wrong) continue;
+          const hay = (w.word + " " + w.meaning + " " + w.notes).toLowerCase();
+          if (!hay.includes(q)) continue;
+          items.push({ lvl, w, e });
+        }
       }
-      return true;
-    });
+    } else {
+      titleEl.textContent = V.levels[currentLevel].title;
+      items = levelWords(currentLevel).map(w => ({ lvl: currentLevel, w, e: entry(currentLevel, w.rank) }))
+        .filter(it => {
+          if (browseFilter === "new" && it.e.status !== "new") return false;
+          if (browseFilter === "learning" && it.e.status !== "learning") return false;
+          if (browseFilter === "known" && it.e.status !== "known") return false;
+          if (browseFilter === "wrong" && !it.e.wrong) return false;
+          return true;
+        });
+    }
     list.innerHTML = "";
-    if (!words.length) { empty.classList.remove("hidden"); return; }
+    if (!items.length) {
+      empty.classList.remove("hidden");
+      empty.textContent = q ? "没有匹配的单词。" : "这个等级还没有单词。";
+      return;
+    }
     empty.classList.add("hidden");
     const frag = document.createDocumentFragment();
-    for (const w of words) {
-      const e = entry(currentLevel, w.rank);
+    for (const it of items) {
+      const w = it.w, e = it.e;
       const row = document.createElement("div");
       row.className = "word-row";
       const statusLabel = { new: "未学", learning: "学习中", known: "已掌握" }[e.status];
+      const lvlChip = q ? '<span class="lvl-chip lvl-' + it.lvl + '">' + esc(it.lvl) + "</span>" : "";
       row.innerHTML =
+        lvlChip +
         '<div class="wr-rank">#' + w.rank + "</div>" +
         '<div class="wr-word">' + esc(w.word) + "</div>" +
         '<div class="wr-pos">' + esc(w.pos) + "</div>" +
@@ -191,12 +212,12 @@
           '<button class="mini-btn ' + (e.wrong ? "on" : "") + '" title="错题">★</button>' +
           '<button class="play-btn" title="播放发音">▶</button>' +
         "</div>";
-      row.querySelector(".wr-word").onclick = () => openModal(currentLevel, w.rank);
+      row.querySelector(".wr-word").onclick = () => openModal(it.lvl, w.rank);
       row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
       const star = row.querySelector(".mini-btn");
       star.onclick = (ev) => {
         ev.stopPropagation();
-        const en = entry(currentLevel, w.rank);
+        const en = entry(it.lvl, w.rank);
         en.wrong = !en.wrong; if (en.wrong) en.status = "learning";
         save(); refreshBadges(); renderBrowse();
       };
@@ -480,7 +501,11 @@
     // level pills/select
     buildLevelBar(); buildLevelSelect();
     // search + filters
-    document.getElementById("searchInput").oninput = (e) => { browseQuery = e.target.value; renderBrowse(); };
+    document.getElementById("searchInput").oninput = (e) => {
+      browseQuery = e.target.value;
+      if (currentView !== "browse") switchView("browse");
+      else renderBrowse();
+    };
     document.querySelectorAll("#browseFilters .chip").forEach(c => c.onclick = () => {
       document.querySelectorAll("#browseFilters .chip").forEach(x => x.classList.remove("active"));
       c.classList.add("active"); browseFilter = c.dataset.filter; renderBrowse();

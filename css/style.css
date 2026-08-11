@@ -28,6 +28,11 @@ button{font-family:inherit;cursor:pointer}
 .brand-text strong{font-size:17px;display:block;line-height:1.1}
 .brand-text small{color:var(--muted);font-size:12px}
 .topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-search{flex:1;max-width:480px;margin:0 18px;display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--border);border-radius:11px;padding:0 12px}
+.topbar-search .ts-icon{opacity:.6;font-size:14px}
+.topbar-search .search{border:none;background:transparent;padding:9px 0}
+.topbar-search:focus-within{border-color:var(--accent)}
+.topbar-search .search:focus{outline:none}
 .icon-btn{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:15px;color:var(--text)}
 .review-bell{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:7px 14px;font-weight:600}
 /* 等级条 */
@@ -68,6 +73,8 @@ button{font-family:inherit;cursor:pointer}
 .browse-list{display:flex;flex-direction:column;gap:8px}
 .word-row{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;transition:.15s}
 .word-row:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.lvl-chip{flex:0 0 auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+.lvl-chip.lvl-A1{background:#e0533f}.lvl-chip.lvl-A2{background:#e08a3f}.lvl-chip.lvl-B1{background:#3f9be0}.lvl-chip.lvl-B2{background:#3f6fe0}.lvl-chip.lvl-C1{background:#7a3fe0}.lvl-chip.lvl-C2{background:#b03fe0}
 .wr-rank{color:var(--muted);font-size:12px;width:42px;flex:0 0 42px;text-align:right}
 .wr-word{font-size:17px;font-weight:700;min-width:120px;flex:0 0 160px;cursor:pointer}
 .wr-word:hover{color:var(--accent)}
@@ -151,4 +158,6 @@ button{font-family:inherit;cursor:pointer}
   .sidebar-section{width:100%;border-top:none}
   .wr-notes{display:none}
   .wr-word{flex-basis:110px;min-width:90px}
+  .topbar{flex-wrap:wrap}
+  .topbar-search{order:3;flex-basis:100%;max-width:none;margin:8px 0 0}
 }

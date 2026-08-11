@@ -16,6 +16,10 @@
         <small>A1–C2 高频词汇 · 听力 + 记忆</small>
       </div>
     </div>
+    <div class="topbar-search">
+      <span class="ts-icon">🔍</span>
+      <input id="searchInput" class="search" type="search" placeholder="全局搜索 6000 词（意大利语 / 中文）…" />
+    </div>
     <div class="topbar-right">
       <button id="reviewBell" class="review-bell hidden" title="待复习提醒">🔔 <span id="reviewCount">0</span></button>
       <button id="themeToggle" class="icon-btn" title="切换主题">🌙</button>
@@ -47,9 +51,6 @@
       <section id="view-browse" class="view active">
         <div class="view-head">
           <h2 id="browseTitle">浏览学习</h2>
-          <div class="search-wrap">
-            <input id="searchInput" class="search" type="search" placeholder="搜索意大利语或中文释义…" />
-          </div>
         </div>
         <div class="filter-row" id="browseFilters">
           <button class="chip active" data-filter="all">全部</button>

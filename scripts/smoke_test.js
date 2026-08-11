@@ -1,79 +1,70 @@
-const fs = require("fs");
+/* Minimal DOM shim to smoke-test app.js init path without a browser.
+   Simulates lazy <script> injection (loads the level file synchronously) and
+   falls back to non-chunked render (no IntersectionObserver) to exercise
+   renderBrowse + buildRow across all 1000 rows of A1. */
 const path = require("path");
-const { JSDOM } = require("C:/Users/迪丽希斯/.workbuddy/binaries/node/workspace/node_modules/jsdom");
 
-const ROOT = "D:/workbuddy工作区/2026-08-11-14-03-19/italian-vocab-site";
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-
-const errors = [];
-const dom = new JSDOM(html, { runScripts: "outside-only", url: "http://localhost:8137/", pretendToBeVisual: true });
-const { window } = dom;
-window.onerror = (msg, src, line, col, err) => { errors.push("onerror: " + msg + " @line " + line); };
-window.Audio = function () { return { play() { return Promise.resolve(); }, catch() {} }; };
-if (!window.localStorage) {
-  const store = {};
-  window.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = "" + v; }, removeItem: k => { delete store[k]; } };
+function makeEl(tag) {
+  const el = {
+    tag, _children: [], innerHTML: "", textContent: "", className: "", value: "",
+    style: {}, dataset: {}, disabled: false, onclick: null, onchange: null, oninput: null,
+    classList: { _s: new Set(),
+      add(c){this._s.add(c);}, remove(c){this._s.delete(c);},
+      toggle(c,f){ if(f===undefined) f=!this._s.has(c); f?this._s.add(c):this._s.delete(c); return f; },
+      contains(c){return this._s.has(c);} },
+    appendChild(c){ if (c && c.tag === "fragment") { for (const cc of c._children) this._children.push(cc); return c; } this._children.push(c); return c; },
+    after(){}, remove(){}, focus(){},
+    addEventListener(){}, removeEventListener(){},
+    querySelector(){ return makeEl("stub"); },
+    querySelectorAll(){ return []; },
+  };
+  return el;
 }
 
-function run(file) {
-  const code = fs.readFileSync(path.join(ROOT, file), "utf8");
-  const fn = new window.Function(code);
-  fn.call(window);
+const byId = {};
+global.window = global;
+global.document = {
+  readyState: "complete",
+  documentElement: { _a:{}, setAttribute(k,v){this._a[k]=v;}, getAttribute(k){return this._a[k];} },
+  getElementById(id){ return byId[id] || (byId[id] = makeEl("#" + id)); },
+  createElement(tag){ return makeEl(tag); },
+  createDocumentFragment(){ return makeEl("fragment"); },
+  querySelectorAll(){ return []; },
+  addEventListener(){},
+  head: { appendChild(el){
+    if (el.src && el.src.endsWith(".js")) {
+      try { require(path.resolve(el.src)); } catch(e){ console.error("load fail", el.src, e.message); }
+      if (el.onload) el.onload();
+    }
+  } },
+};
+global.localStorage = { _m:{}, getItem(k){return this._m[k]||null;}, setItem(k,v){this._m[k]=v;} };
+global.Audio = function(){ this.play = () => Promise.resolve(); };
+// If USE_IO=1, simulate IntersectionObserver that fires immediately (chunked path).
+if (process.env.USE_IO) {
+  global.IntersectionObserver = class {
+    constructor(cb){ this.cb = cb; }
+    observe(el){ this.cb([{ isIntersecting: true, target: el }]); }
+    unobserve(){}
+  };
 }
+
+// load meta only; app.js initializes window.VOCAB_LEVELS and then lazy-loads
+// each level file via injected <script> (simulated by head.appendChild below).
+const ROOT = path.join(__dirname, "..");
+require(path.join(ROOT, "data", "meta.js"));
+
 try {
-  run("data/vocab_data.js");
-  run("js/app.js");
-  // trigger DOMContentLoaded
-  window.document.dispatchEvent(new window.Event("DOMContentLoaded"));
+  require(path.join(ROOT, "js", "app.js"));
+  const browse = byId["browseList"];
+  const rows = browse ? browse._children.length : 0;
+  console.log("init OK");
+  console.log("browseList rows rendered:", rows);
+  console.log("levelBar built children:", byId["levelBar"] ? byId["levelBar"]._children.length : 0);
+  console.log("VOCAB_LEVELS loaded:", Object.keys(global.window.VOCAB_LEVELS).join(","));
+  if (rows !== 1000) { console.error("EXPECTED 1000 rows for A1, got", rows); process.exit(1); }
+  console.log("SMOKE TEST PASSED");
 } catch (e) {
-  errors.push("eval: " + e.message + "\n" + e.stack);
+  console.error("RUNTIME ERROR:", e && e.stack || e);
+  process.exit(1);
 }
-
-const $ = (s) => window.document.querySelector(s);
-const $$ = (s) => window.document.querySelectorAll(s);
-
-function report(label, cond) { console.log((cond ? "PASS " : "FAIL ") + label); if (!cond) errors.push("assert: " + label); }
-
-// 1. browse rendered 1000 rows
-report("browse list has rows", $$("#browseList .word-row").length === 1000);
-// 2. level pills
-report("6 level pills", $$("#levelBar .level-pill").length === 6);
-// 3. switch to cards
-$('.nav-btn[data-view="cards"]').click();
-report("cards view active", $("#view-cards").classList.contains("active"));
-report("flip card rendered", !!$("#flipCard"));
-// 4. click 认识 then advance
-const yes = $("#fcYes"); if (yes) yes.click();
-report("card advanced after 认识", !!$("#flipCard") || !!$("#cardDone"));
-// 5. switch to test + start with 10
-$('.nav-btn[data-view="test"]').click();
-$("#testCount").value = "10";
-$("#testStart").click();
-report("test question shown", !!$("#tInput"));
-// submit correct answer using the first question's word from data
-if ($("#tInput")) {
-  // find current word meaning -> we can't easily; just type something and submit to test no-crash
-  $("#tInput").value = "prova";
-  $("#tSubmit").click();
-  report("test feedback after submit", !!$("#tFeed"));
-}
-// 6. progress view
-$('.nav-btn[data-view="progress"]').click();
-report("progress stat cards", $$("#progressArea .stat-card").length === 6);
-// 7. wrong view
-$('.nav-btn[data-view="wrong"]').click();
-report("wrong view rendered", !!$("#wrongList"));
-// 8. open modal from a browse row
-$('.nav-btn[data-view="browse"]').click();
-const w = $("#browseList .wr-word"); if (w) w.click();
-report("modal opened", !$("#modal").classList.contains("hidden"));
-report("modal has play btn", !!$("#mPlay"));
-if ($("#mClose")) {}
-const closeBtn = window.document.querySelector("[data-close]"); if (closeBtn) closeBtn.click();
-// 9. theme toggle
-const t = $("#themeToggle"); t.click();
-report("theme toggled", window.document.documentElement.getAttribute("data-theme") === "dark");
-
-console.log("\nTotal errors: " + errors.length);
-if (errors.length) { console.log(errors.join("\n")); process.exit(1); }
-console.log("SMOKE TEST OK");

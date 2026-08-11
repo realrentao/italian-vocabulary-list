@@ -1,10 +1,48 @@
-/* Italiano 6000 — vocabulary learning app */
+/* Italiano 6000 — vocabulary learning app
+   Data is split per CEFR level: data/meta.js (tiny index) loads synchronously,
+   each level's words load on demand (lazy) so the initial payload is ~one level
+   instead of all 6000 words. Lists render in chunks via IntersectionObserver. */
 (function () {
   "use strict";
-  const V = window.VOCAB;
-  const LEVELS = V.order;
+  const META = window.VOCAB_META;
+  const LEVELS = META.order;
+  const LEVEL_DATA = (window.VOCAB_LEVELS = window.VOCAB_LEVELS || {});
+  const loadedLevels = new Set();
+  const loadingLevels = {};
   const DAY = 86400000;
   const LS_KEY = "itvocab_v1";
+
+  /* ---------- lazy level loading ---------- */
+  function levelWords(lvl) { return LEVEL_DATA[lvl] || []; }
+  function titleOf(lvl) { return META.levels[lvl].title; }
+  function countOf(lvl) { return META.levels[lvl].count; }
+
+  function loadLevel(lvl, cb) {
+    if (loadedLevels.has(lvl)) { cb && cb(); return; }
+    if (loadingLevels[lvl]) { if (cb) loadingLevels[lvl].push(cb); return; }
+    loadingLevels[lvl] = cb ? [cb] : [];
+    const s = document.createElement("script");
+    s.src = META.levels[lvl].file;
+    s.async = true;
+    const done = () => {
+      loadedLevels.add(lvl);
+      const cbs = loadingLevels[lvl];
+      delete loadingLevels[lvl];
+      (cbs || []).forEach(f => f && f());
+    };
+    s.onload = done;
+    s.onerror = done; // don't deadlock the UI if a level fails
+    document.head.appendChild(s);
+  }
+  function loadAllLevels(cb) {
+    const missing = LEVELS.filter(l => !loadedLevels.has(l));
+    if (!missing.length) { cb && cb(); return; }
+    let remaining = missing.length;
+    const done = () => { if (--remaining === 0) cb && cb(); };
+    missing.forEach(l => loadLevel(l, done));
+  }
+  function ensureLevel(lvl, fn) { if (loadedLevels.has(lvl)) fn(); else loadLevel(lvl, fn); }
+  function ensureAllLevels(fn) { loadAllLevels(fn); }
 
   /* ---------- state ---------- */
   function defaultState() {
@@ -18,9 +56,7 @@
     } catch (e) {}
     return defaultState();
   }
-  function save() {
-    localStorage.setItem(LS_KEY, JSON.stringify(state));
-  }
+  function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
   const key = (lvl, rank) => lvl + ":" + rank;
   function entry(lvl, rank) {
     const k = key(lvl, rank);
@@ -38,7 +74,7 @@
       e.status = e.reps >= 2 ? "known" : "learning";
       e.intervalDays = e.reps === 1 ? 1 : Math.min(e.intervalDays * 2, 30);
       e.due = now + e.intervalDays * DAY;
-      e.wrong = false; // 答对即移出错题本
+      e.wrong = false;
     } else {
       e.wrongCount++; e.reps = 0; e.intervalDays = 0; e.due = now;
       e.status = "learning"; e.lastReviewed = now; e.wrong = true;
@@ -55,7 +91,6 @@
   function norm(s) {
     return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   }
-  function levelWords(lvl) { return V.levels[lvl].words; }
   function wrongList() {
     const out = [];
     for (const lvl of LEVELS)
@@ -101,7 +136,7 @@
     for (const lvl of LEVELS) {
       const b = document.createElement("button");
       b.className = "level-pill" + (lvl === currentLevel ? " active" : "");
-      const total = levelWords(lvl).length;
+      const total = countOf(lvl);
       b.innerHTML = esc(lvl) + '<span class="lp-count">' + learnedCount(lvl) + "/" + total + "</span>";
       b.onclick = () => { setLevel(lvl); };
       bar.appendChild(b);
@@ -117,7 +152,7 @@
     sel.innerHTML = "";
     for (const lvl of LEVELS) {
       const o = document.createElement("option");
-      o.value = lvl; o.textContent = lvl + " · " + V.levels[lvl].title.split("（")[0].replace("意大利语高频词汇 · ", "");
+      o.value = lvl; o.textContent = lvl + " · " + titleOf(lvl).split("（")[0].replace("意大利语高频词汇 · ", "");
       sel.appendChild(o);
     }
     sel.value = currentLevel;
@@ -126,9 +161,8 @@
   function setLevel(lvl) {
     currentLevel = lvl;
     buildLevelBar(); buildLevelSelect();
-    if (currentView === "browse") renderBrowse();
-    if (currentView === "cards") renderCardsFromScope();
-    if (currentView === "test") {} // wait for start
+    if (currentView === "browse") ensureLevel(currentLevel, renderBrowse);
+    if (currentView === "cards") ensureLevel(currentLevel, _renderCardsFromScope);
   }
 
   function refreshBadges() {
@@ -146,11 +180,107 @@
     currentView = v;
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
-    if (v === "browse") renderBrowse();
-    if (v === "cards") { document.getElementById("cardDone").classList.add("hidden"); renderCardsFromScope(); }
-    if (v === "test") renderTest();
-    if (v === "wrong") renderWrong();
-    if (v === "progress") renderProgress();
+    if (v === "browse") ensureLevel(currentLevel, renderBrowse);
+    else if (v === "cards") { document.getElementById("cardDone").classList.add("hidden"); ensureLevel(currentLevel, _renderCardsFromScope); }
+    else if (v === "test") renderTest();
+    else if (v === "wrong") ensureAllLevels(renderWrong);
+    else if (v === "progress") ensureAllLevels(renderProgress);
+  }
+
+  /* ---------- chunked list rendering ---------- */
+  const CHUNK = 80;
+  const listState = { items: [], chunk: 0, container: null, build: null, sentinelId: "listSentinel", chunked: true };
+  let listObserver = null;
+  function removeSentinel() {
+    const s = document.getElementById(listState.sentinelId);
+    if (s) { if (listObserver) listObserver.unobserve(s); s.remove(); }
+  }
+  function setupSentinel() {
+    removeSentinel();
+    if (listState.chunk * CHUNK >= listState.items.length) return;
+    const c = document.getElementById(listState.container);
+    const s = document.createElement("div");
+    s.id = listState.sentinelId; s.className = "sentinel";
+    c.after(s);
+    if (!listObserver) listObserver = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { removeSentinel(); appendChunk(); } });
+    });
+    listObserver.observe(s);
+  }
+  function appendChunk() {
+    const c = document.getElementById(listState.container);
+    const start = listState.chunk * CHUNK;
+    const slice = listState.items.slice(start, start + CHUNK);
+    const frag = document.createDocumentFragment();
+    for (const it of slice) frag.appendChild(listState.build(it));
+    c.appendChild(frag);
+    listState.chunk++;
+    setupSentinel();
+  }
+  function renderList(containerId, items, buildFn, emptyEl, emptyMsg, chunked) {
+    listState.items = items; listState.chunk = 0; listState.container = containerId; listState.build = buildFn;
+    listState.chunked = chunked !== false && "IntersectionObserver" in window;
+    const c = document.getElementById(containerId);
+    c.innerHTML = "";
+    if (!items.length) { emptyEl.classList.remove("hidden"); emptyEl.textContent = emptyMsg; removeSentinel(); return; }
+    emptyEl.classList.add("hidden");
+    if (listState.chunked) appendChunk();
+    else { for (const it of items) c.appendChild(buildFn(it)); removeSentinel(); }
+  }
+
+  /* ---------- shared row builder ---------- */
+  function buildRow(it) {
+    const lvl = it.lvl, w = it.w, e = it.e;
+    const row = document.createElement("div");
+    row.className = "word-row";
+    const statusLabel = { new: "未学", learning: "学习中", known: "已掌握" }[e.status];
+    if (it.wrongView) {
+      row.innerHTML =
+        '<div class="wr-rank">#' + w.rank + "</div>" +
+        '<div class="wr-word">' + esc(w.word) + "</div>" +
+        '<div class="wr-pos">' + esc(w.pos) + "</div>" +
+        '<div class="wr-meaning">' + esc(w.meaning) + "</div>" +
+        '<div class="wr-notes" title="' + esc(w.notes) + '">' + esc(w.notes) + "</div>" +
+        '<div class="wr-actions">' +
+          '<span class="status-chip status-learning">错 ' + e.wrongCount + " 次</span>" +
+          '<button class="play-btn" title="播放">▶</button>' +
+          '<button class="mini-btn on" title="移出错题本">✓</button>' +
+        "</div>";
+      row.querySelector(".wr-word").onclick = () => openModal(lvl, w.rank);
+      row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
+      row.querySelector(".mini-btn").onclick = (ev) => {
+        ev.stopPropagation(); const en = entry(lvl, w.rank); en.wrong = false; save(); refreshBadges(); renderWrong();
+      };
+    } else {
+      const chip = it.showChip ? '<span class="lvl-chip lvl-' + lvl + '">' + esc(lvl) + "</span>" : "";
+      row.innerHTML =
+        chip +
+        '<div class="wr-rank">#' + w.rank + "</div>" +
+        '<div class="wr-word">' + esc(w.word) + "</div>" +
+        '<div class="wr-pos">' + esc(w.pos) + "</div>" +
+        '<div class="wr-meaning">' + esc(w.meaning) + "</div>" +
+        '<div class="wr-notes" title="' + esc(w.notes) + '">' + esc(w.notes) + "</div>" +
+        '<div class="wr-actions">' +
+          '<span class="status-chip status-' + e.status + '">' + statusLabel + "</span>" +
+          '<button class="mini-btn ' + (e.wrong ? "on" : "") + '" title="错题">★</button>' +
+          '<button class="play-btn" title="播放发音">▶</button>' +
+        "</div>";
+      row.querySelector(".wr-word").onclick = () => openModal(lvl, w.rank);
+      row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
+      const star = row.querySelector(".mini-btn");
+      star.onclick = (ev) => {
+        ev.stopPropagation();
+        const en = entry(lvl, w.rank);
+        en.wrong = !en.wrong; if (en.wrong) en.status = "learning";
+        save();
+        star.classList.toggle("on", en.wrong);
+        const sc = row.querySelector(".status-chip");
+        sc.className = "status-chip status-" + en.status;
+        sc.textContent = { new: "未学", learning: "学习中", known: "已掌握" }[en.status];
+        refreshBadges();
+      };
+    }
+    return row;
   }
 
   /* ---------- browse ---------- */
@@ -172,12 +302,12 @@
           if (browseFilter === "wrong" && !e.wrong) continue;
           const hay = (w.word + " " + w.meaning + " " + w.notes).toLowerCase();
           if (!hay.includes(q)) continue;
-          items.push({ lvl, w, e });
+          items.push({ lvl, w, e, showChip: true });
         }
       }
     } else {
-      titleEl.textContent = V.levels[currentLevel].title;
-      items = levelWords(currentLevel).map(w => ({ lvl: currentLevel, w, e: entry(currentLevel, w.rank) }))
+      titleEl.textContent = titleOf(currentLevel);
+      items = levelWords(currentLevel).map(w => ({ lvl: currentLevel, w, e: entry(currentLevel, w.rank), showChip: false }))
         .filter(it => {
           if (browseFilter === "new" && it.e.status !== "new") return false;
           if (browseFilter === "learning" && it.e.status !== "learning") return false;
@@ -186,50 +316,14 @@
           return true;
         });
     }
-    list.innerHTML = "";
-    if (!items.length) {
-      empty.classList.remove("hidden");
-      empty.textContent = q ? "没有匹配的单词。" : "这个等级还没有单词。";
-      return;
-    }
-    empty.classList.add("hidden");
-    const frag = document.createDocumentFragment();
-    for (const it of items) {
-      const w = it.w, e = it.e;
-      const row = document.createElement("div");
-      row.className = "word-row";
-      const statusLabel = { new: "未学", learning: "学习中", known: "已掌握" }[e.status];
-      const lvlChip = q ? '<span class="lvl-chip lvl-' + it.lvl + '">' + esc(it.lvl) + "</span>" : "";
-      row.innerHTML =
-        lvlChip +
-        '<div class="wr-rank">#' + w.rank + "</div>" +
-        '<div class="wr-word">' + esc(w.word) + "</div>" +
-        '<div class="wr-pos">' + esc(w.pos) + "</div>" +
-        '<div class="wr-meaning">' + esc(w.meaning) + "</div>" +
-        '<div class="wr-notes" title="' + esc(w.notes) + '">' + esc(w.notes) + "</div>" +
-        '<div class="wr-actions">' +
-          '<span class="status-chip status-' + e.status + '">' + statusLabel + "</span>" +
-          '<button class="mini-btn ' + (e.wrong ? "on" : "") + '" title="错题">★</button>' +
-          '<button class="play-btn" title="播放发音">▶</button>' +
-        "</div>";
-      row.querySelector(".wr-word").onclick = () => openModal(it.lvl, w.rank);
-      row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
-      const star = row.querySelector(".mini-btn");
-      star.onclick = (ev) => {
-        ev.stopPropagation();
-        const en = entry(it.lvl, w.rank);
-        en.wrong = !en.wrong; if (en.wrong) en.status = "learning";
-        save(); refreshBadges(); renderBrowse();
-      };
-      frag.appendChild(row);
-    }
-    list.appendChild(frag);
+    renderList("browseList", items, buildRow, empty, q ? "没有匹配的单词。" : "这个等级还没有单词。", true);
   }
 
   /* ---------- modal ---------- */
   let modalCtx = null;
   function openModal(lvl, rank) {
     const words = levelWords(lvl);
+    if (!words.length) { ensureLevel(lvl, () => openModal(lvl, rank)); return; }
     const idx = words.findIndex(w => w.rank === rank);
     modalCtx = { lvl, idx };
     renderModal();
@@ -280,6 +374,11 @@
     return arr;
   }
   function renderCardsFromScope() {
+    const scope = document.getElementById("cardScope").value;
+    if (scope === "wrong") ensureAllLevels(_renderCardsFromScope);
+    else ensureLevel(currentLevel, _renderCardsFromScope);
+  }
+  function _renderCardsFromScope() {
     const scope = document.getElementById("cardScope").value;
     cardQueue = buildQueue(scope, currentLevel);
     cardIndex = 0; cardSessionStats = { know: 0, dont: 0 };
@@ -338,18 +437,20 @@
   function startTest() {
     const scope = document.getElementById("testScope").value;
     const count = parseInt(document.getElementById("testCount").value, 10);
-    let arr;
-    if (scope === "wrong") arr = wrongList().map(o => ({ lvl: o.lvl, rank: o.w.rank }));
-    else {
-      arr = levelWords(currentLevel).map(w => ({ lvl: currentLevel, rank: w.rank }));
-      if (scope === "due") arr = arr.filter(o => isDue(entry(o.lvl, o.rank)));
-    }
-    // shuffle
-    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
-    testQueue = arr.slice(0, Math.min(count, arr.length));
-    if (!testQueue.length) { document.getElementById("testArea").innerHTML = '<div class="empty">该范围没有可测试的单词。</div>'; return; }
-    testIndex = 0; testScore = 0; testTotal = testQueue.length; testOver = false;
-    renderTestQuestion();
+    const go = () => {
+      let arr;
+      if (scope === "wrong") arr = wrongList().map(o => ({ lvl: o.lvl, rank: o.w.rank }));
+      else {
+        arr = levelWords(currentLevel).map(w => ({ lvl: currentLevel, rank: w.rank }));
+        if (scope === "due") arr = arr.filter(o => isDue(entry(o.lvl, o.rank)));
+      }
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+      testQueue = arr.slice(0, Math.min(count, arr.length));
+      if (!testQueue.length) { document.getElementById("testArea").innerHTML = '<div class="empty">该范围没有可测试的单词。</div>'; return; }
+      testIndex = 0; testScore = 0; testTotal = testQueue.length; testOver = false;
+      renderTestQuestion();
+    };
+    if (scope === "wrong") ensureAllLevels(go); else ensureLevel(currentLevel, go);
   }
   function renderTestQuestion() {
     const area = document.getElementById("testArea");
@@ -372,7 +473,6 @@
     area.querySelector("#tSkip").onclick = () => { testIndex++; renderTestQuestion(); };
     input.focus();
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") submitTest(w); });
-    // auto-play once
     play(w.audio);
   }
   function submitTest(w) {
@@ -413,32 +513,8 @@
   function renderWrong() {
     const list = document.getElementById("wrongList");
     const empty = document.getElementById("wrongEmpty");
-    const items = wrongList();
-    list.innerHTML = "";
-    if (!items.length) { empty.classList.remove("hidden"); return; }
-    empty.classList.add("hidden");
-    const frag = document.createDocumentFragment();
-    for (const { lvl, w } of items) {
-      const e = entry(lvl, w.rank);
-      const row = document.createElement("div");
-      row.className = "word-row";
-      row.innerHTML =
-        '<div class="wr-rank">#' + w.rank + "</div>" +
-        '<div class="wr-word">' + esc(w.word) + "</div>" +
-        '<div class="wr-pos">' + esc(w.pos) + "</div>" +
-        '<div class="wr-meaning">' + esc(w.meaning) + "</div>" +
-        '<div class="wr-notes" title="' + esc(w.notes) + '">' + esc(w.notes) + "</div>" +
-        '<div class="wr-actions">' +
-          '<span class="status-chip status-learning">错 ' + e.wrongCount + " 次</span>" +
-          '<button class="play-btn" title="播放">▶</button>' +
-          '<button class="mini-btn on" title="移出错题本">✓</button>' +
-        "</div>";
-      row.querySelector(".wr-word").onclick = () => openModal(lvl, w.rank);
-      row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
-      row.querySelector(".mini-btn").onclick = (ev) => { ev.stopPropagation(); const en = entry(lvl, w.rank); en.wrong = false; save(); refreshBadges(); renderWrong(); };
-      frag.appendChild(row);
-    }
-    list.appendChild(frag);
+    const items = wrongList().map(o => ({ lvl: o.lvl, w: o.w, e: entry(o.lvl, o.w.rank), wrongView: true }));
+    renderList("wrongList", items, buildRow, empty, "错题本是空的。测试或卡片中答错的词会自动收集到这里。", true);
   }
 
   /* ---------- progress ---------- */
@@ -476,18 +552,19 @@
 
   /* ---------- wrong review session (global) ---------- */
   function startWrongReview() {
-    const items = wrongList();
-    if (!items.length) { toast("错题本是空的"); return; }
-    cardQueue = items.map(o => ({ lvl: o.lvl, rank: o.w.rank }));
-    cardIndex = 0; cardSessionStats = { know: 0, dont: 0 };
-    switchView("cards");
-    document.getElementById("cardScope").value = "wrong";
-    renderCard();
+    ensureAllLevels(() => {
+      const items = wrongList();
+      if (!items.length) { toast("错题本是空的"); return; }
+      cardQueue = items.map(o => ({ lvl: o.lvl, rank: o.w.rank }));
+      cardIndex = 0; cardSessionStats = { know: 0, dont: 0 };
+      switchView("cards");
+      document.getElementById("cardScope").value = "wrong";
+      _renderCardsFromScope();
+    });
   }
 
   /* ---------- wire up ---------- */
   function init() {
-    // theme
     document.documentElement.setAttribute("data-theme", state.settings.theme || "light");
     document.getElementById("themeToggle").textContent = (state.settings.theme === "dark") ? "☀️" : "🌙";
     document.getElementById("themeToggle").onclick = () => {
@@ -496,45 +573,50 @@
       state.settings.theme = t; save();
       document.getElementById("themeToggle").textContent = (t === "dark") ? "☀️" : "🌙";
     };
-    // nav
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
-    // level pills/select
     buildLevelBar(); buildLevelSelect();
-    // search + filters
     document.getElementById("searchInput").oninput = (e) => {
       browseQuery = e.target.value;
       if (currentView !== "browse") switchView("browse");
-      else renderBrowse();
+      else {
+        renderBrowse();
+        if (browseQuery.trim()) ensureAllLevels(() => {
+          if (document.getElementById("searchInput").value.trim() === browseQuery.trim()) renderBrowse();
+        });
+      }
     };
     document.querySelectorAll("#browseFilters .chip").forEach(c => c.onclick = () => {
       document.querySelectorAll("#browseFilters .chip").forEach(x => x.classList.remove("active"));
       c.classList.add("active"); browseFilter = c.dataset.filter; renderBrowse();
     });
-    // cards
     document.getElementById("cardScope").onchange = renderCardsFromScope;
     document.getElementById("cardShuffle").onclick = () => { cardQueue = cardQueue.slice().sort(() => Math.random() - 0.5); cardIndex = 0; renderCard(); };
     document.querySelectorAll('[data-go="cards"]').forEach(b => b.onclick = () => { switchView("cards"); });
-    // test
     document.getElementById("testStart").onclick = startTest;
-    // wrong
     document.getElementById("wrongReview").onclick = startWrongReview;
     document.getElementById("wrongClear").onclick = () => {
       if (!confirm("确定清空错题本？已掌握的进度会保留。")) return;
       for (const lvl of LEVELS) for (const w of levelWords(lvl)) entry(lvl, w.rank).wrong = false;
       save(); refreshBadges(); renderWrong(); toast("错题本已清空");
     };
-    // review bell
     document.getElementById("reviewBell").onclick = () => {
       switchView("cards");
       document.getElementById("cardScope").value = "due";
-      renderCardsFromScope();
+      ensureLevel(currentLevel, _renderCardsFromScope);
     };
-    // modal close
     document.querySelectorAll("[data-close]").forEach(el => el.onclick = closeModal);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
     refreshBadges();
-    switchView("browse");
+    // load the active level first, then preload the rest in the background
+    ensureLevel(currentLevel, () => { switchView("browse"); });
+    LEVELS.forEach(l => {
+      if (l !== currentLevel) loadLevel(l, () => {
+        refreshBadges();
+        if (currentView === "progress") renderProgress();
+      });
+    });
   }
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

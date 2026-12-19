@@ -544,7 +544,7 @@
       '<div class="test-progress">第 ' + (testIndex + 1) + " / " + testTotal + " 题　得分：" + testScore + " / " + testIndex + "</div>" +
       '<div class="test-q"><div class="q-head"><div class="q-meaning">' + esc(w.meaning) + '</div>' +
         '<button class="play-btn" id="tPlay" title="播放发音">▶</button></div>' +
-        '<input class="test-input" id="tInput" placeholder="输入意大利语单词…" autocomplete="off" />' +
+        '<input class="test-input" id="tInput" placeholder="输入意大利语单词…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" />' +
         '<div class="test-feedback" id="tFeed"></div>' +
         '<div style="margin-top:12px;display:flex;gap:10px">' +
           '<button class="btn primary" id="tSubmit">提交</button>' +
@@ -555,6 +555,8 @@
     area.querySelector("#tSubmit").onclick = () => submitTest(w);
     area.querySelector("#tSkip").onclick = () => { testIndex++; renderTestQuestion(); };
     input.focus();
+    scheduleTestInputFit(60);
+    scheduleTestInputFit(340);
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") submitTest(w); });
     play(w.audio);
     // preload the next question's audio while the user is typing
@@ -650,7 +652,74 @@
   }
 
   /* ---------- wire up ---------- */
+  /* ---------- 手机键盘避让（拼写测试） ----------
+     手机键盘弹出时可视高度(visualViewport)变小。给页面留出底部滚动余量，
+     并把输入框所在的题卡滚到可视区中间，避免输入框被键盘遮住。 */
+  let kbBaseHeight = 0;
+  function keepTestInputVisible() {
+    const input = document.getElementById("tInput");
+    if (!input || document.activeElement !== input) return;
+    const vv = window.visualViewport;
+    const vh = vv ? vv.height : window.innerHeight;
+    const vtop = vv ? vv.offsetTop : 0;
+    if (vh <= 0) return;
+    const margin = 18;
+    const r = input.getBoundingClientRect();
+    if (r.top >= vtop + margin && r.bottom <= vtop + vh - margin) return;
+    const card = input.closest(".test-q") || input;
+    const cr = card.getBoundingClientRect();
+    const fitH = Math.min(cr.height, vh - margin * 2);
+    const targetTop = vtop + Math.max(margin, (vh - fitH) / 2);
+    const delta = cr.top - targetTop;
+    if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+  }
+  function scheduleTestInputFit(delay) {
+    setTimeout(() => {
+      requestAnimationFrame(() => { keepTestInputVisible(); });
+    }, delay || 60);
+  }
+  function setupKeyboardAvoidance() {
+    kbBaseHeight = window.innerHeight;
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let raf = 0;
+    const isTestInput = () => {
+      const a = document.activeElement;
+      return !!(a && a.id === "tInput");
+    };
+    const update = () => {
+      raf = 0;
+      if (!isTestInput()) {
+        if (vv.height >= kbBaseHeight - 80) kbBaseHeight = Math.max(kbBaseHeight, vv.height);
+        document.body.classList.remove("kb-open");
+        return;
+      }
+      if (vv.height > kbBaseHeight) kbBaseHeight = vv.height;
+      const kb = kbBaseHeight - vv.height > 100;
+      document.body.classList.toggle("kb-open", kb);
+      keepTestInputVisible();
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    vv.addEventListener("resize", schedule);
+    vv.addEventListener("scroll", schedule);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", () => {
+      document.body.classList.remove("kb-open");
+      kbBaseHeight = window.innerHeight;
+    });
+    document.addEventListener("focusin", (e) => {
+      if (!e.target || e.target.id !== "tInput") return;
+      scheduleTestInputFit(50);
+      setTimeout(() => scheduleTestInputFit(0), 330);
+    });
+    document.addEventListener("focusout", (e) => {
+      if (!e.target || e.target.id !== "tInput") return;
+      setTimeout(() => { document.body.classList.remove("kb-open"); schedule(); }, 80);
+    });
+  }
+
   function init() {
+    setupKeyboardAvoidance();
     document.documentElement.setAttribute("data-theme", state.settings.theme || "light");
     document.getElementById("themeToggle").textContent = (state.settings.theme === "dark") ? "☀️" : "🌙";
     document.getElementById("themeToggle").onclick = () => {

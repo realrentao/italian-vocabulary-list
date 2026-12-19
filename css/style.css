@@ -120,6 +120,9 @@ button{font-family:inherit;cursor:pointer}
 .test-q .q-meaning{font-size:18px;font-weight:700}
 .test-input{width:100%;padding:12px 14px;font-size:18px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:var(--text)}
 .test-input:focus{outline:2px solid var(--accent)}
+/* 手机键盘弹出时给页面留出底部滚动空间，让拼写测试输入框能滚到键盘上方 */
+body.kb-open .content{padding-bottom:60vh}
+body.kb-open .test-q{scroll-margin-bottom:140px}
 .test-feedback{margin-top:10px;font-size:14px}
 .test-feedback.ok{color:var(--accent)}
 .test-feedback.no{color:var(--danger)}

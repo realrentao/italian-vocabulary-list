@@ -24,14 +24,19 @@
     const s = document.createElement("script");
     s.src = META.levels[lvl].file;
     s.async = true;
-    const done = () => {
-      loadedLevels.add(lvl);
+    const done = (ok) => {
+      if (ok) loadedLevels.add(lvl);
       const cbs = loadingLevels[lvl];
       delete loadingLevels[lvl];
       (cbs || []).forEach(f => f && f());
     };
-    s.onload = done;
-    s.onerror = done; // don't deadlock the UI if a level fails
+    s.onload = () => done(true);
+    s.onerror = () => {
+      // Network failure: do NOT mark the level as loaded (so a later tap can
+      // retry), but still release waiting callbacks instead of deadlocking.
+      try { s.remove(); } catch (e) {}
+      done(false);
+    };
     document.head.appendChild(s);
   }
   function loadAllLevels(cb) {
@@ -227,6 +232,16 @@
       bar.appendChild(b);
     }
   }
+  function updateLevelBar(stats) {
+    const bar = document.getElementById("levelBar");
+    if (!bar || !bar.children || bar.children.length !== LEVELS.length) { buildLevelBar(stats); return; }
+    for (let i = 0; i < LEVELS.length; i++) {
+      const lvl = LEVELS[i], b = bar.children[i];
+      b.classList.toggle("active", lvl === currentLevel);
+      const cnt = b.querySelector(".lp-count");
+      if (cnt) cnt.textContent = ((stats[lvl] && stats[lvl].known) || 0) + "/" + countOf(lvl);
+    }
+  }
   function buildLevelSelect() {
     const sel = document.getElementById("levelSelect");
     sel.innerHTML = "";
@@ -240,7 +255,9 @@
   }
   function setLevel(lvl) {
     currentLevel = lvl;
-    buildLevelBar(); buildLevelSelect();
+    const sel = document.getElementById("levelSelect");
+    if (sel && sel.value !== lvl) sel.value = lvl;
+    updateLevelBar(computeStats().stats);
     if (currentView === "browse") ensureLevel(currentLevel, renderBrowse);
     if (currentView === "cards") ensureLevel(currentLevel, _renderCardsFromScope);
   }
@@ -252,7 +269,7 @@
     const rc = st.due;
     document.getElementById("reviewCount").textContent = rc;
     bell.classList.toggle("hidden", rc === 0);
-    buildLevelBar(st.stats);
+    updateLevelBar(st.stats);
   }
 
   /* ---------- view switching ---------- */
@@ -268,8 +285,11 @@
   }
 
   /* ---------- chunked list rendering ---------- */
-  const CHUNK = 80;
-  const listState = { items: [], chunk: 0, container: null, build: null, sentinelId: "listSentinel", chunked: true };
+  // Rows are rendered as HTML strings (one parse per chunk) and clicks are
+  // handled by a single delegated listener per list, instead of creating 80+
+  // DOM nodes with individual listeners on every render / star toggle.
+  const CHUNK = 60;
+  const listState = { items: [], chunk: 0, container: null, html: null, sentinelId: "listSentinel", chunked: true };
   let listObserver = null;
   function removeSentinel() {
     const s = document.getElementById(listState.sentinelId);
@@ -289,78 +309,97 @@
   }
   function appendChunk() {
     const c = document.getElementById(listState.container);
+    if (!c || !listState.html) return;
     const start = listState.chunk * CHUNK;
     const slice = listState.items.slice(start, start + CHUNK);
-    const frag = document.createDocumentFragment();
-    for (const it of slice) frag.appendChild(listState.build(it));
-    c.appendChild(frag);
+    let html = "";
+    for (const it of slice) html += listState.html(it);
+    c.insertAdjacentHTML("beforeend", html);
     listState.chunk++;
     setupSentinel();
   }
-  function renderList(containerId, items, buildFn, emptyEl, emptyMsg, chunked) {
-    listState.items = items; listState.chunk = 0; listState.container = containerId; listState.build = buildFn;
+  function renderList(containerId, items, htmlFn, emptyEl, emptyMsg, chunked) {
+    listState.items = items; listState.chunk = 0; listState.container = containerId; listState.html = htmlFn;
     listState.chunked = chunked !== false && "IntersectionObserver" in window;
     const c = document.getElementById(containerId);
     c.innerHTML = "";
     if (!items.length) { emptyEl.classList.remove("hidden"); emptyEl.textContent = emptyMsg; removeSentinel(); return; }
     emptyEl.classList.add("hidden");
     if (listState.chunked) appendChunk();
-    else { for (const it of items) c.appendChild(buildFn(it)); removeSentinel(); }
+    else {
+      let html = "";
+      for (const it of items) html += htmlFn(it);
+      c.innerHTML = html;
+      removeSentinel();
+    }
   }
 
   /* ---------- shared row builder ---------- */
-  function buildRow(it) {
+  const STATUS_LABEL = { new: "未学", learning: "学习中", known: "已掌握" };
+  function buildRowHtml(it) {
     const lvl = it.lvl, w = it.w, e = it.e;
-    const row = document.createElement("div");
-    row.className = "word-row";
-    const statusLabel = { new: "未学", learning: "学习中", known: "已掌握" }[e.status];
-    if (it.wrongView) {
-      row.innerHTML =
-        '<div class="wr-rank">#' + w.rank + "</div>" +
-        '<div class="wr-word">' + esc(w.word) + "</div>" +
-        '<div class="wr-pos">' + esc(w.pos) + "</div>" +
-        '<div class="wr-meaning">' + esc(w.meaning) + "</div>" +
-        '<div class="wr-notes" title="' + esc(w.notes) + '">' + esc(w.notes) + "</div>" +
-        '<div class="wr-actions">' +
-          '<span class="status-chip status-learning">错 ' + e.wrongCount + " 次</span>" +
-          '<button class="play-btn" title="播放">▶</button>' +
-          '<button class="mini-btn on" title="移出错题本">✓</button>' +
-        "</div>";
-      row.querySelector(".wr-word").onclick = () => openModal(lvl, w.rank);
-      row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
-      row.querySelector(".mini-btn").onclick = (ev) => {
-        ev.stopPropagation(); const en = ensureEntry(lvl, w.rank); en.wrong = false; save(); refreshBadges(); renderWrong();
-      };
-    } else {
-      const chip = it.showChip ? '<span class="lvl-chip lvl-' + lvl + '">' + esc(lvl) + "</span>" : "";
-      row.innerHTML =
+    const chip = (!it.wrongView && it.showChip) ? '<span class="lvl-chip lvl-' + lvl + '">' + esc(lvl) + "</span>" : "";
+    const head =
+      '<div class="word-row" data-lvl="' + lvl + '" data-rank="' + w.rank + '">' +
         chip +
         '<div class="wr-rank">#' + w.rank + "</div>" +
-        '<div class="wr-word">' + esc(w.word) + "</div>" +
+        '<div class="wr-word" data-act="open">' + esc(w.word) + "</div>" +
         '<div class="wr-pos">' + esc(w.pos) + "</div>" +
         '<div class="wr-meaning">' + esc(w.meaning) + "</div>" +
         '<div class="wr-notes" title="' + esc(w.notes) + '">' + esc(w.notes) + "</div>" +
-        '<div class="wr-actions">' +
-          '<span class="status-chip status-' + e.status + '">' + statusLabel + "</span>" +
-          '<button class="mini-btn ' + (e.wrong ? "on" : "") + '" title="错题">★</button>' +
-          '<button class="play-btn" title="播放发音">▶</button>' +
-        "</div>";
-      row.querySelector(".wr-word").onclick = () => openModal(lvl, w.rank);
-      row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
-      const star = row.querySelector(".mini-btn");
-      star.onclick = (ev) => {
-        ev.stopPropagation();
-        const en = ensureEntry(lvl, w.rank);
-        en.wrong = !en.wrong; if (en.wrong) en.status = "learning";
-        save();
-        star.classList.toggle("on", en.wrong);
-        const sc = row.querySelector(".status-chip");
-        sc.className = "status-chip status-" + en.status;
-        sc.textContent = { new: "未学", learning: "学习中", known: "已掌握" }[en.status];
-        refreshBadges();
-      };
+        '<div class="wr-actions">';
+    const tail = "</div></div>";
+    if (it.wrongView) {
+      return head +
+        '<span class="status-chip status-learning">错 ' + e.wrongCount + " 次</span>" +
+        '<button class="play-btn" data-act="play" title="播放">▶</button>' +
+        '<button class="mini-btn on" data-act="unwrong" title="移出错题本">✓</button>' +
+        tail;
     }
-    return row;
+    const label = STATUS_LABEL[e.status] || "未学";
+    return head +
+      '<span class="status-chip status-' + e.status + '">' + label + "</span>" +
+      '<button class="mini-btn ' + (e.wrong ? "on" : "") + '" data-act="wrong" title="错题">★</button>' +
+      '<button class="play-btn" data-act="play" title="播放发音">▶</button>' +
+      tail;
+  }
+  function findWord(lvl, rank) {
+    const ws = levelWords(lvl);
+    for (let i = 0; i < ws.length; i++) if (ws[i].rank === rank) return ws[i];
+    return null;
+  }
+  function onListClick(ev) {
+    let t = ev.target;
+    if (t && t.nodeType === 3) t = t.parentElement;
+    if (!t || !t.closest) return;
+    const actEl = t.closest("[data-act]");
+    if (!actEl) return;
+    const row = actEl.closest(".word-row");
+    if (!row) return;
+    const lvl = row.getAttribute("data-lvl");
+    const rank = parseInt(row.getAttribute("data-rank"), 10);
+    const act = actEl.getAttribute("data-act");
+    if (act === "open") { openModal(lvl, rank); return; }
+    const w = findWord(lvl, rank);
+    if (!w) return;
+    if (act === "play") { ev.stopPropagation(); play(w.audio); return; }
+    if (act === "wrong") {
+      const en = ensureEntry(lvl, rank);
+      en.wrong = !en.wrong; if (en.wrong) en.status = "learning";
+      save();
+      actEl.classList.toggle("on", en.wrong);
+      const sc = row.querySelector(".status-chip");
+      if (sc) {
+        sc.className = "status-chip status-" + en.status;
+        sc.textContent = STATUS_LABEL[en.status] || "未学";
+      }
+      refreshBadges();
+      return;
+    }
+    if (act === "unwrong") {
+      const en = ensureEntry(lvl, rank);
+      en.wrong = false; save(); refreshBadges(); renderWrong();
+    }
   }
 
   /* ---------- browse ---------- */
@@ -396,7 +435,7 @@
           return true;
         });
     }
-    renderList("browseList", items, buildRow, empty, q ? "没有匹配的单词。" : "这个等级还没有单词。", true);
+    renderList("browseList", items, buildRowHtml, empty, q ? "没有匹配的单词。" : "这个等级还没有单词。", true);
   }
 
   /* ---------- modal ---------- */
@@ -405,9 +444,11 @@
     const words = levelWords(lvl);
     if (!words.length) { ensureLevel(lvl, () => openModal(lvl, rank)); return; }
     const idx = words.findIndex(w => w.rank === rank);
+    if (idx < 0) return;
     modalCtx = { lvl, idx };
     renderModal();
     document.getElementById("modal").classList.remove("hidden");
+    document.body.classList.add("modal-open");
   }
   function renderModal() {
     const { lvl, idx } = modalCtx;
@@ -438,7 +479,10 @@
     c.querySelector("#mPrev").onclick = () => { if (modalCtx.idx > 0) { modalCtx.idx--; renderModal(); } };
     c.querySelector("#mNext").onclick = () => { if (modalCtx.idx < levelWords(lvl).length - 1) { modalCtx.idx++; renderModal(); } };
   }
-  function closeModal() { document.getElementById("modal").classList.add("hidden"); }
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
+  }
 
   /* ---------- flashcards ---------- */
   let cardQueue = [], cardIndex = 0, cardSessionStats = { know: 0, dont: 0 };
@@ -511,7 +555,11 @@
 
   /* ---------- spelling test ---------- */
   let testQueue = [], testIndex = 0, testScore = 0, testTotal = 0, testOver = false;
+  let testTimer = 0, testLocked = false, testRound = 0;
+  function cancelTestTimer() { if (testTimer) { clearTimeout(testTimer); testTimer = 0; } }
   function renderTest() {
+    cancelTestTimer(); testRound++;
+    testLocked = false; testIndex = 0; testScore = 0; testTotal = 0;
     const area = document.getElementById("testArea");
     area.innerHTML =
       '<div class="test-progress">选择范围与题量后点击「开始测试」。测试将播放发音并给出中文释义，请输入对应的意大利语单词。</div>';
@@ -529,6 +577,8 @@
       }
       for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
       testQueue = arr.slice(0, Math.min(count, arr.length));
+      cancelTestTimer(); testRound++;
+      testLocked = false;
       if (!testQueue.length) { document.getElementById("testArea").innerHTML = '<div class="empty">该范围没有可测试的单词。</div>'; return; }
       testIndex = 0; testScore = 0; testTotal = testQueue.length; testOver = false;
       renderTestQuestion();
@@ -537,9 +587,11 @@
   }
   function renderTestQuestion() {
     const area = document.getElementById("testArea");
+    cancelTestTimer(); testLocked = false;
     if (testIndex >= testQueue.length) { renderTestResult(); return; }
     const { lvl, rank } = testQueue[testIndex];
     const w = levelWords(lvl).find(x => x.rank === rank);
+    if (!w) { testIndex++; renderTestQuestion(); return; }
     area.innerHTML =
       '<div class="test-progress">第 ' + (testIndex + 1) + " / " + testTotal + " 题　得分：" + testScore + " / " + testIndex + "</div>" +
       '<div class="test-q"><div class="q-head"><div class="q-meaning">' + esc(w.meaning) + '</div>' +
@@ -552,35 +604,52 @@
         "</div></div>";
     const input = area.querySelector("#tInput");
     area.querySelector("#tPlay").onclick = () => play(w.audio);
-    area.querySelector("#tSubmit").onclick = () => submitTest(w);
-    area.querySelector("#tSkip").onclick = () => { testIndex++; renderTestQuestion(); };
+    area.querySelector("#tSubmit").onclick = () => submitTest(w, lvl);
+    area.querySelector("#tSkip").onclick = () => { if (testLocked) return; testIndex++; renderTestQuestion(); };
     input.focus();
     scheduleTestInputFit(60);
     scheduleTestInputFit(340);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") submitTest(w); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submitTest(w, lvl); }
+    });
     play(w.audio);
     // preload the next question's audio while the user is typing
     const nq = testQueue[testIndex + 1];
     if (nq) { const nw = levelWords(nq.lvl).find(x => x.rank === nq.rank); if (nw) preloadAudio(nw.audio); }
   }
-  function submitTest(w) {
+  function submitTest(w, lvl) {
+    if (testLocked) return;
     const input = document.getElementById("tInput");
     const feed = document.getElementById("tFeed");
+    if (!input || !feed) return;
     const val = input.value.trim();
     if (!val) { feed.textContent = "请输入单词"; feed.className = "test-feedback no"; return; }
+    // Use the question's own level (wrong-list tests can mix A1–C2 words;
+    // the old code recorded them under currentLevel instead).
+    const wordLevel = lvl || currentLevel;
     const correct = norm(val) === norm(w.word);
+    testLocked = true;
     if (correct) {
-      testScore++; review(w.lvl || currentLevel, w.rank, true);
+      testScore++; review(wordLevel, w.rank, true);
       feed.innerHTML = '<span class="ok">✓ 正确！</span>'; feed.className = "test-feedback ok";
     } else {
-      review(w.lvl || currentLevel, w.rank, false);
+      review(wordLevel, w.rank, false);
       feed.innerHTML = '<span class="no">✗ 正确写法：</span> <span class="correct">' + esc(w.word) + "</span>　（" + esc(w.pos) + "）";
       feed.className = "test-feedback no";
     }
-    const btn = document.getElementById("tSubmit"); btn.disabled = true;
+    const btn = document.getElementById("tSubmit"); if (btn) btn.disabled = true;
+    const skip = document.getElementById("tSkip"); if (skip) skip.disabled = true;
     input.disabled = true;
     refreshBadges();
-    setTimeout(() => { testIndex++; renderTestQuestion(); }, 1100);
+    const round = testRound;
+    cancelTestTimer();
+    testTimer = setTimeout(() => {
+      testTimer = 0; testLocked = false;
+      if (round !== testRound) return; // stale timer from an old test round
+      testIndex++;
+      if (currentView === "test") renderTestQuestion();
+      else { testQueue = []; testOver = true; }
+    }, 1100);
   }
   function renderTestResult() {
     const area = document.getElementById("testArea");
@@ -602,7 +671,7 @@
     const list = document.getElementById("wrongList");
     const empty = document.getElementById("wrongEmpty");
     const items = wrongList().map(o => ({ lvl: o.lvl, w: o.w, e: entry(o.lvl, o.w.rank), wrongView: true }));
-    renderList("wrongList", items, buildRow, empty, "错题本是空的。测试或卡片中答错的词会自动收集到这里。", true);
+    renderList("wrongList", items, buildRowHtml, empty, "错题本是空的。测试或卡片中答错的词会自动收集到这里。", true);
   }
 
   /* ---------- progress ---------- */
@@ -730,6 +799,8 @@
     };
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
     buildLevelBar(); buildLevelSelect();
+    document.getElementById("browseList").addEventListener("click", onListClick);
+    document.getElementById("wrongList").addEventListener("click", onListClick);
     let searchTimer = 0;
     const runSearch = () => {
       const q = browseQuery.trim();

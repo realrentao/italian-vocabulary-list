@@ -14,7 +14,9 @@
 - 浅 / 深色主题切换；学习状态存浏览器 `localStorage`，纯离线、无需后端
 
 ## 加载性能设计
-- **只先加载当前等级**：首屏仅需 `meta.js`（<1KB）+ `A1.js`（约 60KB gzip），其余 5 个等级在首屏渲染完成后的空闲时间（`requestIdleCallback`）逐个预取，不再与首屏抢带宽；开启数据节省模式（`saveData`）或 2G 网络下不预取。
+- **只先加载当前等级**：等级索引 `VOCAB_META` 直接内联进 HTML（省掉一次阻塞请求），首屏仅需 `A1.js`（约 60KB gzip），其余 5 个等级在首屏渲染完成后的空闲时间（`requestIdleCallback`）逐个预取，不再与首屏抢带宽；开启数据节省模式（`saveData`）或 2G 网络下不预取。等级脚本加载失败不会被误记为已加载，下次操作可自动重试。
+- **列表批量渲染 + 事件委托**：浏览列表与错题本改为每批一次 `insertAdjacentHTML` + 容器级单个点击监听（原先是逐行创建 DOM 并绑定几十个监听器），等级条更新改为就地改计数文本，减少切换等级、点星标时的 DOM 重建；每批 60 行，滚动到底部由 `IntersectionObserver` 自动续载。
+- **首屏主题不闪**：`<head>` 内提前读取主题设置，深色模式用户不会先闪一下浅色。
 - **进度统计不再扫描 6000 词**：徽章 / 等级计数 / 进度页直接由 `localStorage` 里少量已学记录计算，读操作不再为未学单词生成默认记录（旧版会把 6000 条默认状态写进 localStorage，约 740KB，每次答题都要整块序列化）。旧数据加载时自动清理这些无意义条目。
 - **搜索防抖**（160ms），输入停顿后才扫描。
 - **音频**：复用单个 `<audio>` 元素；卡片 / 拼写测试会预取下一题的发音。
@@ -26,7 +28,7 @@ index.html              单页应用入口
 css/style.css           样式
 js/app.js               应用逻辑
 sw.js                   Service Worker（离线缓存）
-data/meta.js            等级索引（window.VOCAB_META）
+data/meta.js            等级索引（window.VOCAB_META，站点 HTML 已内联，此文件供脚本/测试引用）
 data/levels/<LVL>.js    分级词库（window.VOCAB_LEVELS[<LVL>]，每级 1000 词）
 audio/<LEVEL>/<rank>.mp3  edge-tts 女声配音（6000 个）
 scripts/                解析 / 拆分数据 / 配音生成 / 回归测试脚本

@@ -2,14 +2,13 @@
    - shell + data: stale-while-revalidate (instant repeat loads, fresh next load)
    - audio clips: cache-first (never re-download a pronunciation)
    Bump VERSION whenever the shell files change. */
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE = "itvocab-" + VERSION;
 const CORE = [
   "./",
   "index.html",
   "css/style.css",
   "js/app.js",
-  "data/meta.js",
   "data/levels/A1.js",
 ];
 

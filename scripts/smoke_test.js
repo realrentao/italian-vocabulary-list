@@ -13,6 +13,7 @@ function makeEl(tag) {
       toggle(c,f){ if(f===undefined) f=!this._s.has(c); f?this._s.add(c):this._s.delete(c); return f; },
       contains(c){return this._s.has(c);} },
     appendChild(c){ if (c && c.tag === "fragment") { for (const cc of c._children) this._children.push(cc); return c; } this._children.push(c); return c; },
+    insertAdjacentHTML(pos, html){ this.innerHTML += html; this._rows = (this._rows || 0) + (String(html).match(/class="word-row"/g) || []).length; },
     after(){}, remove(){}, focus(){},
     addEventListener(){}, removeEventListener(){},
     querySelector(){ return makeEl("stub"); },
@@ -57,7 +58,7 @@ require(path.join(ROOT, "data", "meta.js"));
 try {
   require(path.join(ROOT, "js", "app.js"));
   const browse = byId["browseList"];
-  const rows = browse ? browse._children.length : 0;
+  const rows = browse ? (browse._rows || ((browse.innerHTML || "").match(/class="word-row"/g) || []).length || browse._children.length) : 0;
   console.log("init OK");
   console.log("browseList rows rendered:", rows);
   console.log("levelBar built children:", byId["levelBar"] ? byId["levelBar"]._children.length : 0);

@@ -13,15 +13,25 @@
 - **真人发音**：每个词头用 edge-tts 女声（`it-IT-ElsaNeural`）配音，点击 ▶ 播放
 - 浅 / 深色主题切换；学习状态存浏览器 `localStorage`，纯离线、无需后端
 
+## 加载性能设计
+- **只先加载当前等级**：首屏仅需 `meta.js`（<1KB）+ `A1.js`（约 60KB gzip），其余 5 个等级在首屏渲染完成后的空闲时间（`requestIdleCallback`）逐个预取，不再与首屏抢带宽；开启数据节省模式（`saveData`）或 2G 网络下不预取。
+- **进度统计不再扫描 6000 词**：徽章 / 等级计数 / 进度页直接由 `localStorage` 里少量已学记录计算，读操作不再为未学单词生成默认记录（旧版会把 6000 条默认状态写进 localStorage，约 740KB，每次答题都要整块序列化）。旧数据加载时自动清理这些无意义条目。
+- **搜索防抖**（160ms），输入停顿后才扫描。
+- **音频**：复用单个 `<audio>` 元素；卡片 / 拼写测试会预取下一题的发音。
+- **Service Worker**（`sw.js`）：静态资源 stale-while-revalidate，音频 cache-first，二次访问与离线可用。
+
 ## 目录结构
 ```
 index.html              单页应用入口
 css/style.css           样式
 js/app.js               应用逻辑
-data/vocab_data.js      解析后的 6000 词数据（window.VOCAB）
+sw.js                   Service Worker（离线缓存）
+data/meta.js            等级索引（window.VOCAB_META）
+data/levels/<LVL>.js    分级词库（window.VOCAB_LEVELS[<LVL>]，每级 1000 词）
 audio/<LEVEL>/<rank>.mp3  edge-tts 女声配音（6000 个）
-scripts/                解析 / 配音生成 / 回归测试脚本
+scripts/                解析 / 拆分数据 / 配音生成 / 回归测试脚本
 ```
+> 数据由 `scripts/split_data.js` 从原始 `data/vocab_data.js` 拆分生成（原文件体积大、不随站点发布）。
 
 ## 本地预览
 ```bash
@@ -30,6 +40,14 @@ python -m http.server 8137
 ```
 也可直接以 `file://` 打开 `index.html`（配音需通过 http 服务才能加载）。
 
+## 测试
+```bash
+node scripts/smoke_test.js          # 全量渲染路径
+USE_IO=1 node scripts/smoke_test.js # 分块渲染路径
+```
+
 ## 部署
 本仓库通过 GitHub Pages 部署，站点地址：
 https://realrentao.github.io/italian-vocabulary-list/
+
+修改前端资源后请同步修改 `sw.js` 的 `VERSION`，让客户端缓存失效。

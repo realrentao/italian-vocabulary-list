@@ -44,30 +44,102 @@
   function ensureLevel(lvl, fn) { if (loadedLevels.has(lvl)) fn(); else loadLevel(lvl, fn); }
   function ensureAllLevels(fn) { loadAllLevels(fn); }
 
+  /* Background prefetch of the other levels: one at a time, only when the
+     browser is idle, so it never competes with the first paint / first level.
+     (Previously all 5 extra levels were requested in the same tick as init,
+     which is ~5x the bytes and delayed A1 by seconds on a slow link.) */
+  function schedulePrefetch() {
+    // Respect data-saver / very slow connections: levels still load on demand
+    // (search, wrong book, etc.) — we just don't spend their bytes speculatively.
+    try {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+    } catch (e) {}
+    const idle = (fn) => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(fn, { timeout: 3000 });
+      else setTimeout(() => fn({ timeRemaining: () => 50 }), 1200);
+    };
+    const queue = LEVELS.filter(l => l !== currentLevel);
+    let i = 0;
+    const step = () => {
+      if (i >= queue.length) return;
+      const lvl = queue[i++];
+      if (loadedLevels.has(lvl)) { idle(step); return; }
+      if (loadingLevels[lvl]) { loadingLevels[lvl].push(() => idle(step)); return; }
+      loadLevel(lvl, () => {
+        if (currentView === "progress") renderProgress();
+        idle(step);
+      });
+    };
+    idle(step);
+  }
+
   /* ---------- state ---------- */
+  function defaultEntry() {
+    return { status: "new", reps: 0, intervalDays: 0, due: 0, lastReviewed: 0, wrongCount: 0, correctCount: 0, wrong: false };
+  }
   function defaultState() {
     return { words: {}, settings: { theme: "light" } };
   }
+  // Shared read-only entry for words never touched. Reading must NOT create
+  // state: the old code materialised all 6000 words on every badge refresh,
+  // which made localStorage ~740 KB and every save()/star click janky.
+  const EMPTY_ENTRY = Object.freeze(defaultEntry());
+  let stateDirtyAfterPrune = false;
   let state = loadState();
   function loadState() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_KEY));
-      if (s && s.words) return s;
+      if (s && s.words) {
+        // Drop meaningless default entries left behind by older builds.
+        let pruned = 0;
+        for (const k in s.words) {
+          const e = s.words[k];
+          if (!e || (e.status === "new" && !e.reps && !e.wrong && !e.wrongCount && !e.correctCount && !e.lastReviewed)) {
+            delete s.words[k]; pruned++;
+          }
+        }
+        if (pruned) stateDirtyAfterPrune = true;
+        if (!s.settings) s.settings = { theme: "light" };
+        return s;
+      }
     } catch (e) {}
     return defaultState();
   }
-  function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
   const key = (lvl, rank) => lvl + ":" + rank;
-  function entry(lvl, rank) {
+  function entry(lvl, rank) { return state.words[key(lvl, rank)] || EMPTY_ENTRY; }
+  function ensureEntry(lvl, rank) {
     const k = key(lvl, rank);
-    if (!state.words[k]) state.words[k] = { status: "new", reps: 0, intervalDays: 0, due: 0, lastReviewed: 0, wrongCount: 0, correctCount: 0, wrong: false };
-    return state.words[k];
+    let e = state.words[k];
+    if (!e) { e = defaultEntry(); state.words[k] = e; }
+    return e;
   }
   function isDue(e) { return e.status !== "new" && e.due <= Date.now(); }
 
+  /* Badge / level-bar stats computed from the (small) progress map only —
+     no need to scan or load all 6000 words. */
+  function computeStats() {
+    const stats = {};
+    for (const lvl of LEVELS) stats[lvl] = { known: 0, learning: 0, wrong: 0, due: 0 };
+    const now = Date.now();
+    let wrong = 0, due = 0;
+    for (const k in state.words) {
+      const e = state.words[k];
+      if (!e) continue;
+      const s = stats[k.slice(0, k.indexOf(":"))];
+      if (!s) continue;
+      if (e.status === "known") s.known++;
+      else if (e.status === "learning") s.learning++;
+      if (e.wrong) { s.wrong++; wrong++; }
+      if (e.status !== "new" && e.due <= now) { s.due++; due++; }
+    }
+    return { stats, wrong, due };
+  }
+
   /* SRS */
   function review(lvl, rank, correct) {
-    const e = entry(lvl, rank);
+    const e = ensureEntry(lvl, rank);
     const now = Date.now();
     if (correct) {
       e.correctCount++; e.reps++; e.lastReviewed = now;
@@ -98,19 +170,31 @@
         if (entry(lvl, w.rank).wrong) out.push({ lvl, w });
     return out;
   }
-  function dueCountAll() {
-    let n = 0;
-    for (const lvl of LEVELS)
-      for (const w of levelWords(lvl))
-        if (isDue(entry(lvl, w.rank))) n++;
-    return n;
-  }
-
   /* ---------- audio ---------- */
+  // Reuse one <audio> element for playback and allow preloading the next
+  // word's clip (used by flashcards / spelling test) so the first play is instant.
+  let currentAudio = null;
+  let nextAudio = null; // { url, el }
   function play(url) {
+    if (!url) return;
     try {
-      const a = new Audio(url);
-      a.play().catch(() => {});
+      let a;
+      if (nextAudio && nextAudio.url === url) { a = nextAudio.el; nextAudio = null; }
+      else { a = new Audio(); a.src = url; }
+      if (currentAudio && currentAudio !== a) { try { currentAudio.pause(); } catch (e) {} }
+      currentAudio = a;
+      try { a.currentTime = 0; } catch (e) {}
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
+  }
+  function preloadAudio(url) {
+    if (!url || (nextAudio && nextAudio.url === url)) return;
+    try {
+      const a = new Audio();
+      a.preload = "auto";
+      a.src = url;
+      nextAudio = { url: url, el: a };
     } catch (e) {}
   }
 
@@ -130,22 +214,18 @@
   let browseQuery = "";
 
   /* ---------- build static nav ---------- */
-  function buildLevelBar() {
+  function buildLevelBar(preStats) {
     const bar = document.getElementById("levelBar");
+    const stats = preStats || computeStats().stats;
     bar.innerHTML = "";
     for (const lvl of LEVELS) {
       const b = document.createElement("button");
       b.className = "level-pill" + (lvl === currentLevel ? " active" : "");
       const total = countOf(lvl);
-      b.innerHTML = esc(lvl) + '<span class="lp-count">' + learnedCount(lvl) + "/" + total + "</span>";
+      b.innerHTML = esc(lvl) + '<span class="lp-count">' + ((stats[lvl] && stats[lvl].known) || 0) + "/" + total + "</span>";
       b.onclick = () => { setLevel(lvl); };
       bar.appendChild(b);
     }
-  }
-  function learnedCount(lvl) {
-    let n = 0;
-    for (const w of levelWords(lvl)) if (entry(lvl, w.rank).status === "known") n++;
-    return n;
   }
   function buildLevelSelect() {
     const sel = document.getElementById("levelSelect");
@@ -166,13 +246,13 @@
   }
 
   function refreshBadges() {
-    const wb = document.getElementById("wrongBadge");
-    wb.textContent = wrongList().length;
+    const st = computeStats();
+    document.getElementById("wrongBadge").textContent = st.wrong;
     const bell = document.getElementById("reviewBell");
-    const rc = dueCountAll();
+    const rc = st.due;
     document.getElementById("reviewCount").textContent = rc;
     bell.classList.toggle("hidden", rc === 0);
-    buildLevelBar();
+    buildLevelBar(st.stats);
   }
 
   /* ---------- view switching ---------- */
@@ -184,7 +264,7 @@
     else if (v === "cards") { document.getElementById("cardDone").classList.add("hidden"); ensureLevel(currentLevel, _renderCardsFromScope); }
     else if (v === "test") renderTest();
     else if (v === "wrong") ensureAllLevels(renderWrong);
-    else if (v === "progress") ensureAllLevels(renderProgress);
+    else if (v === "progress") renderProgress();
   }
 
   /* ---------- chunked list rendering ---------- */
@@ -249,7 +329,7 @@
       row.querySelector(".wr-word").onclick = () => openModal(lvl, w.rank);
       row.querySelector(".play-btn").onclick = (ev) => { ev.stopPropagation(); play(w.audio); };
       row.querySelector(".mini-btn").onclick = (ev) => {
-        ev.stopPropagation(); const en = entry(lvl, w.rank); en.wrong = false; save(); refreshBadges(); renderWrong();
+        ev.stopPropagation(); const en = ensureEntry(lvl, w.rank); en.wrong = false; save(); refreshBadges(); renderWrong();
       };
     } else {
       const chip = it.showChip ? '<span class="lvl-chip lvl-' + lvl + '">' + esc(lvl) + "</span>" : "";
@@ -270,7 +350,7 @@
       const star = row.querySelector(".mini-btn");
       star.onclick = (ev) => {
         ev.stopPropagation();
-        const en = entry(lvl, w.rank);
+        const en = ensureEntry(lvl, w.rank);
         en.wrong = !en.wrong; if (en.wrong) en.status = "learning";
         save();
         star.classList.toggle("on", en.wrong);
@@ -353,7 +433,7 @@
         '<button class="btn ghost" id="mNext">下一个 →</button>' +
       "</div>";
     c.querySelector("#mPlay").onclick = () => play(w.audio);
-    c.querySelector("#mStar").onclick = () => { const en = entry(lvl, w.rank); en.wrong = !en.wrong; if (en.wrong) en.status = "learning"; save(); refreshBadges(); renderModal(); };
+    c.querySelector("#mStar").onclick = () => { const en = ensureEntry(lvl, w.rank); en.wrong = !en.wrong; if (en.wrong) en.status = "learning"; save(); refreshBadges(); renderModal(); };
     c.querySelector("#mKnown").onclick = () => { markKnown(lvl, w.rank); toast("已标记为掌握"); refreshBadges(); renderModal(); };
     c.querySelector("#mPrev").onclick = () => { if (modalCtx.idx > 0) { modalCtx.idx--; renderModal(); } };
     c.querySelector("#mNext").onclick = () => { if (modalCtx.idx < levelWords(lvl).length - 1) { modalCtx.idx++; renderModal(); } };
@@ -424,6 +504,9 @@
     area.querySelector("#fcPlay").onclick = (e) => { e.stopPropagation(); play(w.audio); };
     area.querySelector("#fcYes").onclick = () => { review(lvl, rank, true); cardSessionStats.know++; cardIndex++; renderCard(); };
     area.querySelector("#fcNo").onclick = () => { review(lvl, rank, false); cardSessionStats.dont++; cardIndex++; renderCard(); };
+    // warm the browser cache for the next card's pronunciation
+    const nxt = cardQueue[cardIndex + 1];
+    if (nxt) { const nw = levelWords(nxt.lvl).find(x => x.rank === nxt.rank); if (nw) preloadAudio(nw.audio); }
   }
 
   /* ---------- spelling test ---------- */
@@ -474,6 +557,9 @@
     input.focus();
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") submitTest(w); });
     play(w.audio);
+    // preload the next question's audio while the user is typing
+    const nq = testQueue[testIndex + 1];
+    if (nq) { const nw = levelWords(nq.lvl).find(x => x.rank === nq.rank); if (nw) preloadAudio(nw.audio); }
   }
   function submitTest(w) {
     const input = document.getElementById("tInput");
@@ -502,7 +588,7 @@
       "<p>正确率 " + pct + "%　" + (pct >= 80 ? "太棒了！👏" : pct >= 50 ? "不错，继续加油！" : "多复习几遍会更好 💪") + "</p>" +
       '<div style="display:flex;gap:10px;justify-content:center;margin-top:14px">' +
         '<button class="btn primary" id="tAgain">再来一次</button>' +
-        '<button class="btn ghost" id="tWrong" ' + (wrongList().length ? "" : "disabled") + '>复习错题</button>' +
+        '<button class="btn ghost" id="tWrong" ' + (computeStats().wrong ? "" : "disabled") + '>复习错题</button>' +
       "</div></div>";
     area.querySelector("#tAgain").onclick = () => startTest();
     const tw = area.querySelector("#tWrong");
@@ -518,28 +604,28 @@
   }
 
   /* ---------- progress ---------- */
+  // Computed from META counts + the small progress map, so opening this view
+  // does not have to download all six level files first.
   function renderProgress() {
     const area = document.getElementById("progressArea");
-    let total = 0, known = 0, learning = 0, neu = 0, wrong = 0, due = 0;
+    const st = computeStats();
+    let total = 0, known = 0, learning = 0;
     for (const lvl of LEVELS) {
-      for (const w of levelWords(lvl)) {
-        const e = entry(lvl, w.rank); total++;
-        if (e.status === "known") known++; else if (e.status === "learning") learning++; else neu++;
-        if (e.wrong) wrong++; if (isDue(e)) due++;
-      }
+      total += countOf(lvl);
+      known += st.stats[lvl].known;
+      learning += st.stats[lvl].learning;
     }
+    const neu = Math.max(total - known - learning, 0);
     const pct = (x) => total ? Math.round((x / total) * 100) : 0;
     let html =
       '<div class="stat-grid">' +
         stat(total, "总词量") + stat(known, "已掌握") + stat(learning, "学习中") +
-        stat(neu, "未学习") + stat(wrong, "错题数") + stat(due, "待复习") +
+        stat(neu, "未学习") + stat(st.wrong, "错题数") + stat(st.due, "待复习") +
       "</div>" +
       '<h3 style="margin:18px 0 10px">各等级进度</h3>';
     for (const lvl of LEVELS) {
-      const words = levelWords(lvl);
-      const lt = words.length;
-      let lk = 0, ll = 0;
-      for (const w of words) { const e = entry(lvl, w.rank); if (e.status === "known") lk++; else if (e.status === "learning") ll++; }
+      const lt = countOf(lvl);
+      const lk = st.stats[lvl].known, ll = st.stats[lvl].learning;
       const prog = lt ? Math.round((lk / lt) * 100) : 0;
       html +=
         '<div class="level-prog"><div class="lp-top"><strong>' + esc(lvl) + "</strong>" +
@@ -575,15 +661,17 @@
     };
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
     buildLevelBar(); buildLevelSelect();
+    let searchTimer = 0;
+    const runSearch = () => {
+      const q = browseQuery.trim();
+      if (q) ensureAllLevels(() => { if (browseQuery.trim() === q) renderBrowse(); });
+      else renderBrowse();
+    };
     document.getElementById("searchInput").oninput = (e) => {
       browseQuery = e.target.value;
       if (currentView !== "browse") switchView("browse");
-      else {
-        renderBrowse();
-        if (browseQuery.trim()) ensureAllLevels(() => {
-          if (document.getElementById("searchInput").value.trim() === browseQuery.trim()) renderBrowse();
-        });
-      }
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(runSearch, 160);
     };
     document.querySelectorAll("#browseFilters .chip").forEach(c => c.onclick = () => {
       document.querySelectorAll("#browseFilters .chip").forEach(x => x.classList.remove("active"));
@@ -596,7 +684,7 @@
     document.getElementById("wrongReview").onclick = startWrongReview;
     document.getElementById("wrongClear").onclick = () => {
       if (!confirm("确定清空错题本？已掌握的进度会保留。")) return;
-      for (const lvl of LEVELS) for (const w of levelWords(lvl)) entry(lvl, w.rank).wrong = false;
+      for (const k in state.words) state.words[k].wrong = false;
       save(); refreshBadges(); renderWrong(); toast("错题本已清空");
     };
     document.getElementById("reviewBell").onclick = () => {
@@ -607,15 +695,22 @@
     document.querySelectorAll("[data-close]").forEach(el => el.onclick = closeModal);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
+    if (stateDirtyAfterPrune) save();
     refreshBadges();
-    // load the active level first, then preload the rest in the background
-    ensureLevel(currentLevel, () => { switchView("browse"); });
-    LEVELS.forEach(l => {
-      if (l !== currentLevel) loadLevel(l, () => {
-        refreshBadges();
-        if (currentView === "progress") renderProgress();
-      });
-    });
+    // Load only the active level first; the other five are prefetched one by
+    // one during idle time (schedulePrefetch) instead of competing for
+    // bandwidth in the same tick as the first render.
+    ensureLevel(currentLevel, () => { switchView("browse"); schedulePrefetch(); });
+    registerServiceWorker();
+  }
+
+  function registerServiceWorker() {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+    if (typeof location === "undefined") return;
+    if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+    const reg = () => { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} };
+    if (document.readyState === "complete") reg();
+    else window.addEventListener("load", reg);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

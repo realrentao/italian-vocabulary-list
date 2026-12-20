@@ -277,6 +277,7 @@
     currentView = v;
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
+    if (v !== "test") releaseKeyboardState();
     if (v === "browse") ensureLevel(currentLevel, renderBrowse);
     else if (v === "cards") { document.getElementById("cardDone").classList.add("hidden"); ensureLevel(currentLevel, _renderCardsFromScope); }
     else if (v === "test") renderTest();
@@ -560,7 +561,9 @@
   function renderTest() {
     cancelTestTimer(); testRound++;
     testLocked = false; testIndex = 0; testScore = 0; testTotal = 0;
+    testCurW = null; testCurLvl = null;
     const area = document.getElementById("testArea");
+    area.dataset.testUi = "0";
     area.innerHTML =
       '<div class="test-progress">选择范围与题量后点击「开始测试」。测试将播放发音并给出中文释义，请输入对应的意大利语单词。</div>';
     testOver = true; testQueue = [];
@@ -579,11 +582,45 @@
       testQueue = arr.slice(0, Math.min(count, arr.length));
       cancelTestTimer(); testRound++;
       testLocked = false;
-      if (!testQueue.length) { document.getElementById("testArea").innerHTML = '<div class="empty">该范围没有可测试的单词。</div>'; return; }
+      if (!testQueue.length) {
+        const area = document.getElementById("testArea");
+        area.dataset.testUi = "0";
+        area.innerHTML = '<div class="empty">该范围没有可测试的单词。</div>';
+        return;
+      }
       testIndex = 0; testScore = 0; testTotal = testQueue.length; testOver = false;
       renderTestQuestion();
     };
     if (scope === "wrong") ensureAllLevels(go); else ensureLevel(currentLevel, go);
+  }
+  /* 拼写测试的题卡只创建一次，换题时只更新文字和状态，不销毁输入框。
+     iOS Safari 里删除正在聚焦的 <input> 会收起键盘、视口高度回弹，
+     脚本再 focus() 又弹不出来，于是每换一题就闪一下。保持同一个输入框
+     一直聚焦，键盘不收起，页面就不会抖。 */
+  let testCurW = null, testCurLvl = null;
+  function buildTestUi(area) {
+    area.dataset.testUi = "1";
+    area.innerHTML =
+      '<div class="test-progress" id="tProgress"></div>' +
+      '<div class="test-q" id="tCard">' +
+        '<div class="q-head"><div class="q-meaning" id="tMeaning"></div>' +
+        '<button class="play-btn" id="tPlay" title="播放发音">▶</button></div>' +
+        '<input class="test-input" id="tInput" placeholder="输入意大利语单词…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" />' +
+        '<div class="test-feedback" id="tFeed"></div>' +
+        '<div style="margin-top:12px;display:flex;gap:10px">' +
+          '<button class="btn primary" id="tSubmit">提交</button>' +
+          '<button class="btn ghost" id="tSkip">跳过</button>' +
+        '</div></div>';
+    const input = document.getElementById("tInput");
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); if (testCurW) submitTest(testCurW, testCurLvl); }
+    });
+    input.addEventListener("focus", () => onTestInputFocus());
+    // 点「提交 / 跳过」不让按钮抢走焦点：失焦会触发键盘收起，iOS 上再聚焦就弹不回来
+    ["tSubmit", "tSkip"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("mousedown", (e) => e.preventDefault());
+    });
   }
   function renderTestQuestion() {
     const area = document.getElementById("testArea");
@@ -592,28 +629,28 @@
     const { lvl, rank } = testQueue[testIndex];
     const w = levelWords(lvl).find(x => x.rank === rank);
     if (!w) { testIndex++; renderTestQuestion(); return; }
-    area.innerHTML =
-      '<div class="test-progress">第 ' + (testIndex + 1) + " / " + testTotal + " 题　得分：" + testScore + " / " + testIndex + "</div>" +
-      '<div class="test-q"><div class="q-head"><div class="q-meaning">' + esc(w.meaning) + '</div>' +
-        '<button class="play-btn" id="tPlay" title="播放发音">▶</button></div>' +
-        '<input class="test-input" id="tInput" placeholder="输入意大利语单词…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" />' +
-        '<div class="test-feedback" id="tFeed"></div>' +
-        '<div style="margin-top:12px;display:flex;gap:10px">' +
-          '<button class="btn primary" id="tSubmit">提交</button>' +
-          '<button class="btn ghost" id="tSkip">跳过</button>' +
-        "</div></div>";
-    const input = area.querySelector("#tInput");
-    area.querySelector("#tPlay").onclick = () => play(w.audio);
-    area.querySelector("#tSubmit").onclick = () => submitTest(w, lvl);
-    area.querySelector("#tSkip").onclick = () => { if (testLocked) return; testIndex++; renderTestQuestion(); };
-    input.focus();
-    scheduleTestInputFit(60);
-    scheduleTestInputFit(340);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); submitTest(w, lvl); }
-    });
+    const reuse = area.dataset.testUi === "1" && !!document.getElementById("tInput");
+    if (!reuse) buildTestUi(area);
+    testCurW = w; testCurLvl = lvl;
+    document.getElementById("tProgress").textContent =
+      "第 " + (testIndex + 1) + " / " + testTotal + " 题　得分：" + testScore + " / " + testIndex;
+    document.getElementById("tMeaning").textContent = w.meaning;
+    const input = document.getElementById("tInput");
+    const feed = document.getElementById("tFeed");
+    feed.textContent = ""; feed.className = "test-feedback";
+    input.value = ""; input.readOnly = false; input.disabled = false;
+    input.classList.remove("locked");
+    const btn = document.getElementById("tSubmit"); if (btn) btn.disabled = false;
+    const skip = document.getElementById("tSkip"); if (skip) skip.disabled = false;
+    document.getElementById("tPlay").onclick = () => play(w.audio);
+    if (btn) btn.onclick = () => submitTest(w, lvl);
+    if (skip) skip.onclick = () => { if (testLocked) return; testIndex++; renderTestQuestion(); };
+    if (!reuse || document.activeElement !== input) {
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    }
+    if (!reuse) scheduleFit(0);
     play(w.audio);
-    // preload the next question's audio while the user is typing
+    // preload the next question audio while the user is typing
     const nq = testQueue[testIndex + 1];
     if (nq) { const nw = levelWords(nq.lvl).find(x => x.rank === nq.rank); if (nw) preloadAudio(nw.audio); }
   }
@@ -624,7 +661,7 @@
     if (!input || !feed) return;
     const val = input.value.trim();
     if (!val) { feed.textContent = "请输入单词"; feed.className = "test-feedback no"; return; }
-    // Use the question's own level (wrong-list tests can mix A1–C2 words;
+    // Use the question own level (wrong-list tests can mix A1-C2 words;
     // the old code recorded them under currentLevel instead).
     const wordLevel = lvl || currentLevel;
     const correct = norm(val) === norm(w.word);
@@ -639,7 +676,9 @@
     }
     const btn = document.getElementById("tSubmit"); if (btn) btn.disabled = true;
     const skip = document.getElementById("tSkip"); if (skip) skip.disabled = true;
-    input.disabled = true;
+    // 只读而不是 disabled：禁用的输入框会被浏览器强制失焦，iOS 上键盘随即收起再弹出，造成闪屏
+    input.readOnly = true;
+    input.classList.add("locked");
     refreshBadges();
     const round = testRound;
     cancelTestTimer();
@@ -653,6 +692,8 @@
   }
   function renderTestResult() {
     const area = document.getElementById("testArea");
+    testCurW = null; testCurLvl = null;
+    area.dataset.testUi = "0";
     const pct = testTotal ? Math.round((testScore / testTotal) * 100) : 0;
     area.innerHTML =
       '<div class="test-result"><div class="score">' + testScore + " / " + testTotal + "</div>" +
@@ -722,68 +763,156 @@
 
   /* ---------- wire up ---------- */
   /* ---------- 手机键盘避让（拼写测试） ----------
-     手机键盘弹出时可视高度(visualViewport)变小。给页面留出底部滚动余量，
-     并把输入框所在的题卡滚到可视区中间，避免输入框被键盘遮住。 */
+     安卓 Chrome：键盘弹出时 visualViewport 变矮，页面可滚动；
+     iOS Safari：键盘弹出时视口高度会连续 resize，且会自动滚动/平移 visualViewport。
+     所以在 iOS 上不能监听 vv.scroll 并频繁 scrollBy（会和系统自己互相打架 → 闪屏），
+     只在整个动画停稳后做一次状态切换 + 至多一次纠偏，并保持输入框不被重建。 */
   let kbBaseHeight = 0;
-  function keepTestInputVisible() {
-    const input = document.getElementById("tInput");
-    if (!input || document.activeElement !== input) return;
+  let kbOpen = false;
+  let kbSettleTimer = 0;
+  let kbLastAdjust = 0;
+  let kbAdjustCount = 0;
+  function isIOS() {
+    const ua = navigator.userAgent || "";
+    return /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function vvMetrics() {
     const vv = window.visualViewport;
-    const vh = vv ? vv.height : window.innerHeight;
-    const vtop = vv ? vv.offsetTop : 0;
-    if (vh <= 0) return;
-    const margin = 18;
+    return vv ? { h: vv.height, top: vv.offsetTop } : { h: window.innerHeight, top: 0 };
+  }
+  function isTestInputFocused() {
+    const a = document.activeElement;
+    return !!(a && a.id === "tInput");
+  }
+  function setKbVar(px) {
+    const de = document.documentElement;
+    if (de && de.style && de.style.setProperty) de.style.setProperty("--kb-h", px + "px");
+  }
+  function applyKbState(open, kbH) {
+    const h = open ? Math.round(Math.min(Math.max(kbH, 0), window.innerHeight * 0.62)) : 0;
+    if (open === kbOpen) { if (open) setKbVar(h); return; }
+    kbOpen = open;
+    setKbVar(h);
+    if (document.body && document.body.classList) document.body.classList.toggle("kb-open", open);
+  }
+  function releaseKeyboardState() {
+    clearTimeout(kbSettleTimer); kbSettleTimer = 0;
+    const body = document.body;
+    const hasClass = !!(body && body.classList && body.classList.contains("kb-open"));
+    if (kbOpen || hasClass) {
+      kbOpen = false;
+      setKbVar(0);
+      if (hasClass) body.classList.remove("kb-open");
+    }
+  }
+  function keepTestInputVisible(force) {
+    const input = document.getElementById("tInput");
+    if (!input || document.activeElement !== input) return false;
+    const m = vvMetrics();
+    if (m.h <= 0) return false;
+    const margin = 16;
     const r = input.getBoundingClientRect();
-    if (r.top >= vtop + margin && r.bottom <= vtop + vh - margin) return;
+    // 已经完整落在可视区就什么都不做——宁可少滚，也不要和 iOS 的自动滚动较劲
+    if (r.top >= m.top + margin && r.bottom <= m.top + m.h - margin) return false;
+    const now = Date.now();
+    if (!force && now - kbLastAdjust < 400) return false;
+    if (kbAdjustCount >= 4) return false;
     const card = input.closest(".test-q") || input;
     const cr = card.getBoundingClientRect();
-    const fitH = Math.min(cr.height, vh - margin * 2);
-    const targetTop = vtop + Math.max(margin, (vh - fitH) / 2);
-    const delta = cr.top - targetTop;
-    if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    const fitH = Math.min(cr.height, m.h - margin * 2);
+    const targetTop = m.top + Math.max(margin, (m.h - fitH) / 2);
+    let delta = cr.top - targetTop;
+    // 限制单次滚动幅度，异常坐标也不会把页面甩到别处
+    const maxStep = Math.max(120, m.h * 0.75);
+    if (delta > maxStep) delta = maxStep; else if (delta < -maxStep) delta = -maxStep;
+    if (Math.abs(delta) < 6) return false;
+    kbLastAdjust = now; kbAdjustCount++;
+    window.scrollTo(0, Math.max(0, window.scrollY + delta));
+    return true;
   }
-  function scheduleTestInputFit(delay) {
-    setTimeout(() => {
-      requestAnimationFrame(() => { keepTestInputVisible(); });
-    }, delay || 60);
+  function scheduleFit(delay) {
+    clearTimeout(kbSettleTimer);
+    kbSettleTimer = setTimeout(() => {
+      kbSettleTimer = 0;
+      requestAnimationFrame(() => {
+        const m = vvMetrics();
+        const diff = kbBaseHeight - m.h;
+        const open = isTestInputFocused() && diff > 110;
+        applyKbState(open, open ? diff : 0);
+        if (open) keepTestInputVisible(false);
+      });
+    }, delay == null ? 0 : delay);
+  }
+  function onTestInputFocus() {
+    kbAdjustCount = 0; kbLastAdjust = 0;
+    // 等键盘弹出动画停稳再处理；iOS 动画期间 vv.resize 会不断重置这个定时器
+    clearTimeout(kbSettleTimer);
+    kbSettleTimer = setTimeout(() => {
+      kbSettleTimer = 0;
+      requestAnimationFrame(() => {
+        const m = vvMetrics();
+        const diff = kbBaseHeight - m.h;
+        if (isTestInputFocused() && diff > 110) {
+          applyKbState(true, diff);
+          keepTestInputVisible(true);
+        }
+      });
+    }, 260);
   }
   function setupKeyboardAvoidance() {
-    kbBaseHeight = window.innerHeight;
+    kbBaseHeight = Math.max(window.innerHeight, (window.visualViewport && window.visualViewport.height) || 0);
     const vv = window.visualViewport;
     if (!vv) return;
-    let raf = 0;
-    const isTestInput = () => {
-      const a = document.activeElement;
-      return !!(a && a.id === "tInput");
+    // 只在键盘动画停稳后处理一次：resize 连续触发时不断重置定时器，避免页面跟着动画抖
+    const onViewportChange = () => {
+      clearTimeout(kbSettleTimer);
+      kbSettleTimer = setTimeout(() => {
+        kbSettleTimer = 0;
+        requestAnimationFrame(() => {
+          const m = vvMetrics();
+          if (m.h > kbBaseHeight) kbBaseHeight = m.h;
+          if (!isTestInputFocused()) {
+            if (m.h >= kbBaseHeight - 80) kbBaseHeight = Math.max(kbBaseHeight, m.h);
+            applyKbState(false, 0);
+            return;
+          }
+          const diff = kbBaseHeight - m.h;
+          if (diff > 110) {
+            applyKbState(true, diff);
+            keepTestInputVisible(false);
+          } else {
+            applyKbState(false, 0);
+          }
+        });
+      }, isIOS() ? 180 : 90);
     };
-    const update = () => {
-      raf = 0;
-      if (!isTestInput()) {
-        if (vv.height >= kbBaseHeight - 80) kbBaseHeight = Math.max(kbBaseHeight, vv.height);
-        document.body.classList.remove("kb-open");
-        return;
-      }
-      if (vv.height > kbBaseHeight) kbBaseHeight = vv.height;
-      const kb = kbBaseHeight - vv.height > 100;
-      document.body.classList.toggle("kb-open", kb);
-      keepTestInputVisible();
-    };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
-    vv.addEventListener("resize", schedule);
-    vv.addEventListener("scroll", schedule);
-    window.addEventListener("resize", schedule);
+    vv.addEventListener("resize", onViewportChange);
+    // 故意不监听 visualViewport 的 scroll：iOS 键盘动画、手指拖动都会高频触发，
+    // 再叠加 scrollTo 会形成来回拉扯，就是闪屏的直接原因。
+    window.addEventListener("resize", onViewportChange);
     window.addEventListener("orientationchange", () => {
-      document.body.classList.remove("kb-open");
+      releaseKeyboardState();
       kbBaseHeight = window.innerHeight;
+      kbAdjustCount = 0; kbLastAdjust = 0;
     });
     document.addEventListener("focusin", (e) => {
       if (!e.target || e.target.id !== "tInput") return;
-      scheduleTestInputFit(50);
-      setTimeout(() => scheduleTestInputFit(0), 330);
+      kbAdjustCount = 0; kbLastAdjust = 0;
+      onTestInputFocus();
+      // 个别机型系统弹出键盘较慢，再补一次停稳检查（有冷却与次数上限，不会来回滚）
+      setTimeout(() => {
+        if (!isTestInputFocused()) return;
+        const m = vvMetrics();
+        const diff = kbBaseHeight - m.h;
+        if (diff > 110) { applyKbState(true, diff); keepTestInputVisible(false); }
+      }, 520);
     });
     document.addEventListener("focusout", (e) => {
       if (!e.target || e.target.id !== "tInput") return;
-      setTimeout(() => { document.body.classList.remove("kb-open"); schedule(); }, 80);
+      setTimeout(() => {
+        if (isTestInputFocused()) return;
+        releaseKeyboardState();
+      }, 120);
     });
   }
 
